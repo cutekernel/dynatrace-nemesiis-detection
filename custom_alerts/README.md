@@ -38,7 +38,7 @@ Dynatrace `event.type` does not directly encode Critical, High, or Warning. Thes
 
 ## Operational behavior
 
-- Confirmed exploitation scans a rolling 24-hour window and remains open per host while confirmed evidence is present.
+- Confirmed exploitation scans a rolling 24-hour window and remains open per host while confirmed evidence is present. Its description includes the app pool, site, process, user agent, evidence signals, sample trace IDs, and shortened request paths. Source IPs are the IIS W3C `c-ip` values parsed from log lines that mention NemesIIS, `WinSxS`, or `aspnet_webadmin`. The scheduled detector query does not receive span `client.ip`, so the log line is the source that appears on the problem.
 - Suspicious activity scans a rolling 15-minute window and excludes traces containing confirmation evidence.
 - Request-path detection recognizes `WinSxS/...aspnet_webadmin.../default.aspx` and `default.asp`, plus the observed `WinSxS/...ram-site-accountpage.../Logon.aspx` variant.
 - The warning detector canonicalizes both percent-encoded IIS and decoded .NET paths. It handles two URL-decoding passes, `%uXXXX` Unicode forms, curly-quote variants, flexible whitespace in `Shared Sub New`, multi-dot traversal, and indicators split across path and query fields.

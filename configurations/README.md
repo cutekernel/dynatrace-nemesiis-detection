@@ -9,6 +9,9 @@ NemesIIS detection kit.
   capture, response evidence capture, and end-to-end verification.
 - [`network`](./network/) — detailed OneAgent network connection monitoring for
   host/process-to-peer investigation context.
+- [`runtime_application_protection`](./runtime_application_protection/) —
+  block command injection in IIS worker processes. The rule is ordered first
+  so a broader monitor rule cannot hide it.
 
 ## Recommended order
 

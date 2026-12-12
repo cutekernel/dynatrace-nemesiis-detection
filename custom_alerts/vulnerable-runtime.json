@@ -2,28 +2,34 @@
   "schemaId": "builtin:davis.anomaly-detectors",
   "scope": "environment",
   "value": {
-    "title": "NemesIIS | Vulnerable .NET runtime exposure",
-    "description": "High-priority NemesIIS exposure alert grouped per IIS host and application-pool process when Smartscape reports a runtime version matching the dashboard vulnerable-version policy.",
-    "enabled": false,
-    "source": "NemesIIS customer kit",
     "analyzer": {
-      "name": "dt.statistics.anomaly_detection.RecordAnomalyDetectionAnalyzer",
       "input": [
         {
           "key": "query.expression",
-          "value": "smartscapeNodes \"PROCESS\"\n| filter isNotNull(host.name) and isNotNull(dt.process_group.detected_name)\n| filter startsWith(dt.process_group.detected_name,\"IIS app pool\")\n| expand framework=process.software_technologies.dotnet\n| fieldsAdd framework_version=coalesce(framework[version],\"\"), framework_type=coalesce(framework[type],\"\"), framework_major=toLong(splitString(coalesce(framework[version],\"\"),\".\")[0]), framework_minor=toLong(splitString(coalesce(framework[version],\"\"),\".\")[1]), framework_build=toLong(splitString(coalesce(framework[version],\"\"),\".\")[2])\n| filter in(framework_type,array(\"DOTNET\",\"ASP_DOTNET\")) and framework_version!=\"\"\n| fieldsAdd framework_vulnerable=(framework_major==3 and framework_minor==5) or startsWith(framework_version,\"4.6.2\") or startsWith(framework_version,\"4.7.0\") or startsWith(framework_version,\"4.7.1\") or startsWith(framework_version,\"4.7.2\") or (framework_major==4 and framework_minor==8 and framework_build<4813) or framework_version==\"4.8.1\" or startsWith(framework_version,\"4.8.1.\")\n| filter framework_vulnerable\n| fieldsAdd dt.smartscape.process=id, process_id=toString(id), Host=host.name, Process=dt.process_group.detected_name, runtime_key=concat(host.name,\"|\",dt.process_group.detected_name)\n| summarize detected_framework_versions=collectDistinct(framework_version), by:{dt.smartscape.process,process_id,Host,Process,runtime_key}"
+          "value": "smartscapeNodes \"PROCESS\"\n| filter isNotNull(host.name) and isNotNull(dt.process_group.detected_name)\n| filter startsWith(dt.process_group.detected_name,\"IIS app pool\")\n| expand framework=process.software_technologies.dotnet\n| fieldsAdd framework_version=coalesce(framework[version],\"\"), framework_type=coalesce(framework[type],\"\"), framework_major=toLong(splitString(coalesce(framework[version],\"\"),\".\")[0]), framework_minor=toLong(splitString(coalesce(framework[version],\"\"),\".\")[1]), framework_build=toLong(splitString(coalesce(framework[version],\"\"),\".\")[2])\n| filter in(framework_type,array(\"DOTNET\",\"ASP_DOTNET\")) and framework_version!=\"\"\n| fieldsAdd framework_vulnerable=(framework_major==3 and framework_minor==5) or startsWith(framework_version,\"4.6.2\") or startsWith(framework_version,\"4.7.0\") or startsWith(framework_version,\"4.7.1\") or startsWith(framework_version,\"4.7.2\") or (framework_major==4 and framework_minor==8 and framework_build<4813) or framework_version==\"4.8.1\" or startsWith(framework_version,\"4.8.1.\")\n| filter framework_vulnerable\n| fieldsAdd process_id=toString(id), Host=host.name, Process=dt.process_group.detected_name, runtime_key=concat(host.name,\"|\",dt.process_group.detected_name)\n| summarize version_values=arrayRemoveNulls(collectDistinct(framework_version)), by:{id, process_id, Host, Process, runtime_key}\n| fieldsAdd detected_versions=arrayToString(arraySlice(version_values, to:5), delimiter:\", \")\n| fieldsRemove version_values\n| lookup [\n    smartscapeNodes \"HOST\"\n    | fields host_id=toString(id), host.name\n  ], sourceField:Host, lookupField:host.name, fields:{host_id}\n| fieldsAdd classic_process_id=if(isNotNull(process_id) and startsWith(process_id, \"PROCESS-\"), concat(\"PROCESS_GROUP_INSTANCE-\", substring(process_id, from:8)), else:process_id)\n| fieldsKeep process_id, classic_process_id, host_id, Host, Process, detected_versions, runtime_key"
         },
         {
           "key": "alertIdentityFields[0]",
           "value": "runtime_key"
         }
-      ]
+      ],
+      "name": "dt.statistics.anomaly_detection.RecordAnomalyDetectionAnalyzer"
     },
+    "description": "High-priority NemesIIS exposure alert grouped per IIS host and application-pool process when Smartscape reports a runtime version matching the vulnerable-version policy. The problem is attached to that IIS app-pool process. The description includes the app pool, process id, host id, and detected framework versions.",
+    "enabled": false,
     "eventTemplate": {
       "properties": [
         {
+          "key": "dt.smartscape_source.id",
+          "value": "{process_id}"
+        },
+        {
           "key": "dt.source_entity",
-          "value": "{dims:dt.smartscape.process}"
+          "value": "{classic_process_id}"
+        },
+        {
+          "key": "dt.smartscape_source.type",
+          "value": "PROCESS"
         },
         {
           "key": "event.type",
@@ -35,7 +41,7 @@
         },
         {
           "key": "event.description",
-          "value": "IIS host {Host}, process {Process}, is reporting a .NET runtime version matching the NemesIIS vulnerable-version policy. Detected versions: {detected_framework_versions}."
+          "value": "A .NET runtime matching the NemesIIS vulnerable-version policy is exposed on IIS host {Host}.\n\n- App pool: {Process}\n- Process ID: {process_id}\n- Host ID: {host_id}\n- Detected versions: {detected_versions}\n\nThe problem is attached to this IIS app-pool process."
         },
         {
           "key": "dt.alert_group",
@@ -58,6 +64,8 @@
     "executionSettings": {
       "actor": "00000000-0000-0000-0000-000000000000",
       "delay": 900
-    }
+    },
+    "source": "NemesIIS customer kit",
+    "title": "NemesIIS | Vulnerable .NET runtime exposure"
   }
 }

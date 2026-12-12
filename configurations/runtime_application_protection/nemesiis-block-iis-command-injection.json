@@ -1,0 +1,27 @@
+{
+  "schemaId": "builtin:appsec.attack-protection-advanced-config",
+  "schemaVersion": "2.0.3",
+  "scope": "environment",
+  "externalId": "nemesiis-block-iis-command-injection",
+  "insertAfter": "",
+  "value": {
+    "ruleName": "NemesIIS: block IIS command injection",
+    "enabled": true,
+    "attackHandling": {
+      "blockingStrategy": "BLOCK"
+    },
+    "criteria": {
+      "attackType": "CMD_INJECTION"
+    },
+    "resourceAttributeConditions": [
+      {
+        "matcher": "EQUALS",
+        "resourceAttributeKey": "process.executable.name",
+        "resourceAttributeValue": "w3wp.exe"
+      }
+    ],
+    "metadata": {
+      "comment": "Block command injection in IIS worker processes. NemesIIS reaches Process.Start with the attacker-controlled X-C header. This rule must stay before any broader command-injection monitor rule, because the first matching rule wins. Restart w3wp.exe after applying. Blocking stops that instrumented command call. It does not patch the IIS vulnerability, and it does not stop a payload that only reads a machine key through reflection."
+    }
+  }
+}

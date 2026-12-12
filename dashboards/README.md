@@ -10,6 +10,10 @@ detection, exposure assessment, investigation, and response.
 - [`chrome_15giG9gYXq.gif`](./chrome_15giG9gYXq.gif) — dashboard demonstration
   for GitHub and other Markdown viewers.
 
+## Dashboard demonstration
+
+![Animated demonstration of the NemesIIS Dynatrace dashboard](./chrome_15giG9gYXq.gif)
+
 ## Before importing
 
 Configure and validate the

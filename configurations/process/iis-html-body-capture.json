@@ -1,0 +1,5 @@
+{
+  "contentTypeMatcher": "STARTS_WITH",
+  "contentTypeValue": "text/html",
+  "parser": "Text"
+}

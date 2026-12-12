@@ -1,0 +1,1133 @@
+{
+  "name": "NemesIIS Detection, Exposure & Response",
+  "type": "dashboard",
+  "content": {
+    "annotations": [],
+    "baseQueries": [],
+    "importedWithCode": false,
+    "layouts": {
+      "0": {
+        "h": 11,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "1": {
+        "h": 2,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "2": {
+        "h": 3,
+        "w": 6,
+        "x": 0,
+        "y": 19
+      },
+      "3": {
+        "h": 3,
+        "w": 6,
+        "x": 6,
+        "y": 19
+      },
+      "4": {
+        "h": 3,
+        "w": 6,
+        "x": 12,
+        "y": 19
+      },
+      "5": {
+        "h": 3,
+        "w": 6,
+        "x": 18,
+        "y": 19
+      },
+      "6": {
+        "h": 6,
+        "w": 24,
+        "x": 0,
+        "y": 54
+      },
+      "7": {
+        "h": 6,
+        "w": 12,
+        "x": 0,
+        "y": 62
+      },
+      "8": {
+        "h": 6,
+        "w": 24,
+        "x": 0,
+        "y": 74
+      },
+      "9": {
+        "h": 4,
+        "w": 24,
+        "x": 0,
+        "y": 22
+      },
+      "10": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 40
+      },
+      "11": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 40
+      },
+      "12": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 40
+      },
+      "13": {
+        "h": 6,
+        "w": 6,
+        "x": 18,
+        "y": 11
+      },
+      "14": {
+        "h": 6,
+        "w": 18,
+        "x": 0,
+        "y": 11
+      },
+      "15": {
+        "h": 6,
+        "w": 12,
+        "x": 12,
+        "y": 62
+      },
+      "16": {
+        "h": 6,
+        "w": 24,
+        "x": 0,
+        "y": 68
+      },
+      "17": {
+        "h": 6,
+        "w": 24,
+        "x": 0,
+        "y": 48
+      },
+      "18": {
+        "h": 6,
+        "w": 12,
+        "x": 0,
+        "y": 34
+      },
+      "19": {
+        "h": 6,
+        "w": 12,
+        "x": 12,
+        "y": 34
+      },
+      "2fb7bdde-aa88-43a9-acfb-a7a5e40101ab": {
+        "h": 2,
+        "w": 24,
+        "x": 0,
+        "y": 60
+      },
+      "20": {
+        "x": 0,
+        "y": 26,
+        "w": 24,
+        "h": 8
+      }
+    },
+    "rows": [],
+    "settings": {
+      "defaultTimeframe": {
+        "enabled": true,
+        "value": {
+          "from": "now()-7d",
+          "to": "now()"
+        }
+      }
+    },
+    "tiles": {
+      "0": {
+        "content": "# \ud83d\udee1\ufe0f NemesIIS \u2014 CVE-2026-142748 ASP.NET Remote Code Execution\n\n**Vulnerable** means classic ASP.NET (`System.Web`) runs on a susceptible .NET Framework/Windows combination without the December 8, 2026 update or required reboot. It does **not** assert exploitation. **Affected** means Dynatrace has concrete exploitation proof.\n\n### \ud83d\udea8 Vulnerable versions\n| Vulnerable | Fixed build after reboot |\n|---|---|\n| .NET Framework **3.5** | `2.0.50727.8990`, `.9077`, or `.9192` (OS-dependent) |\n| .NET Framework **4.6.2\u20134.7.2** | **4.7.4152.0** |\n| .NET Framework **4.8** | **4.8.4813.0** |\n| .NET Framework **4.8.1** | **4.8.9366.0** |\n\n**Patched platforms:** supported Windows Server **2016\u20132025** and supported Windows 10/11 releases have December 8 fixes. **No official patch:** Windows Server **2012/2012 R2** and other EOL Windows releases; isolate or migrate them. Exchange, SharePoint, WSUS, and RD Web Access can inherit classic ASP.NET exposure.\n\n**Not vulnerable:** applications using only ASP.NET Core / .NET 5+ without classic ASP.NET. **Remediation:** install the applicable .NET Framework update and reboot. For unpatchable .NET 4.6.2+ systems, `<httpRuntime targetFramework=\"4.8\" />` with legacy path handling disabled is only a temporary mitigation.\n\n**Status model:** `Vulnerable` = Smartscape runtime version matches the susceptible list; NemesIIS activity is a fallback only when version metadata is unavailable. `Potentially vulnerable` = version or patch evidence is incomplete. `Affected` = exploitation is proven. RVA is optional enrichment.\n\nSources: [CERT-EU](https://cert.europa.eu/publications/security-advisories/2026-024/) \u00b7 [CISA](https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching) \u00b7 [Arctic Wolf](https://arcticwolf.com/resources/blog/nemesiis-cve-2026-142748-unauthenticated-remote-code-execution-in-asp-net-on-net-framework-exploited/) \u00b7 [Unit 42](https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/) \u00b7 [Huntress](https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet)",
+        "type": "markdown"
+      },
+      "1": {
+        "content": "## Are you vulnerable or affected?",
+        "markdownSettings": {
+          "backgroundColor": "var(--dt-colors-charts-loglevel-debug-default, #8e5fff)",
+          "horizontalAlignment": "left",
+          "verticalAlignment": "center"
+        },
+        "type": "markdown"
+      },
+      "2": {
+        "davis": {
+          "davisVisualization": {
+            "isAvailable": true
+          },
+          "enabled": false
+        },
+        "querySettings": {
+          "defaultSamplingRatio": 10,
+          "defaultScanLimitGbytes": 500,
+          "enableSampling": false,
+          "maxResultMegaBytes": 1,
+          "maxResultRecords": 1000
+        },
+        "title": "# NOT VULNERABLE",
+        "type": "data",
+        "visualization": "singleValue",
+        "visualizationSettings": {
+          "autoSelectVisualization": false,
+          "coloring": {
+            "colorRules": [
+              {
+                "color": "var(--dt-colors-charts-apdex-excellent-default, #009f68)",
+                "colorMode": "single-color",
+                "comparator": "\u2265",
+                "field": "value",
+                "value": 1
+              },
+              {
+                "color": "var(--dt-colors-charts-apdex-unacceptable-default, #d40036)",
+                "colorMode": "single-color",
+                "comparator": "<",
+                "field": "value",
+                "value": 1
+              }
+            ]
+          },
+          "singleValue": {
+            "colorThresholdTarget": "background",
+            "label": "# NOT VULNERABLE",
+            "prefixIcon": "ActionIcon",
+            "recordField": "value",
+            "recordLabel": "# NOT VULNERABLE",
+            "sparklineSettings": {
+              "isVisible": false
+            },
+            "trend": {
+              "isVisible": false
+            }
+          }
+        },
+        "query": "fetch logs\n| filter isNotNull(web_server.iis.site_name) and isNotNull(host.name)\n| fields Host=host.name, Site=web_server.iis.site_name, Process=dt.process_group.detected_name, source=\"IIS logs\", seen=timestamp, ClassicSignal=0, CoreSignal=0\n| append [fetch spans | filter process.executable.name==\"w3wp.exe\" and isNotNull(host.name) | fields Host=host.name, Site=splitString(dt.service.name,\":\")[0], Process=dt.process_group.detected_name, source=\"OneAgent spans\", seen=start_time, ClassicSignal=if(contains(coalesce(span.name,\"\"),\"AspNetNotifications\",caseSensitive:false),1,else:0), CoreSignal=if(contains(lower(coalesce(process.runtime.name,\"\")),\"core\") or startsWith(coalesce(process.runtime.version,\"\"),\"5.\") or startsWith(coalesce(process.runtime.version,\"\"),\"6.\") or startsWith(coalesce(process.runtime.version,\"\"),\"7.\") or startsWith(coalesce(process.runtime.version,\"\"),\"8.\") or startsWith(coalesce(process.runtime.version,\"\"),\"9.\"),1,else:0)]\n| append [timeseries iis_requests=avg(dt.runtime.iis.requests), by:{host.name} | fields Host=host.name, Site=\"\", Process=\"\", source=\"IIS metrics\", seen=now(), ClassicSignal=0, CoreSignal=0]\n| filter isNotNull(Host) and Host!=\"\"\n| summarize {sources=collectDistinct(source), sites=collectDistinct(if(source==\"IIS logs\" and Site!=\"\",Site)), processes=collectDistinct(if(Process!=\"\",Process)), classic_signals=sum(ClassicSignal), core_signals=sum(CoreSignal), last_seen=max(seen)}, by:{Host}\n| fieldsAdd sites=arrayRemoveNulls(sites), processes=arrayRemoveNulls(processes)\n| lookup [smartscapeNodes \"HOST\" | fields host_key=name, os_version=os.version, host_ip=ip], sourceField:Host, lookupField:host_key, fields:{os_version,host_ip}\n| fieldsAdd runtime_key=concat(Host,\"|\",if(arraySize(processes)>0,processes[0],else:\"\"))\n| lookup [smartscapeNodes \"PROCESS\"\n  | filter isNotNull(host.name) and isNotNull(dt.process_group.detected_name)\n  | fieldsAdd runtime_key=concat(host.name,\"|\",dt.process_group.detected_name)\n  | expand framework=process.software_technologies.dotnet\n  | fieldsAdd framework_version=coalesce(framework[version],\"\"), framework_type=coalesce(framework[type],\"\"), framework_major=toLong(splitString(coalesce(framework[version],\"\"),\".\")[0]), framework_minor=toLong(splitString(coalesce(framework[version],\"\"),\".\")[1]), framework_build=toLong(splitString(coalesce(framework[version],\"\"),\".\")[2])\n  | filter in(framework_type,array(\"DOTNET\",\"ASP_DOTNET\")) and framework_version!=\"\"\n  | fieldsAdd framework_vulnerable=(framework_major==3 and framework_minor==5) or startsWith(framework_version,\"4.6.2\") or startsWith(framework_version,\"4.7.0\") or startsWith(framework_version,\"4.7.1\") or startsWith(framework_version,\"4.7.2\") or (framework_major==4 and framework_minor==8 and framework_build<4813) or framework_version==\"4.8.1\" or startsWith(framework_version,\"4.8.1.\")\n  | summarize detected_framework_versions=collectDistinct(framework_version), framework_metadata_count=count(), version_signals=countIf(framework_vulnerable), by:{runtime_key}], sourceField:runtime_key, lookupField:runtime_key, fields:{detected_framework_versions,framework_metadata_count,version_signals}\n| fieldsAdd framework_metadata_available=coalesce(framework_metadata_count,0)>0, detected_framework_versions=if(coalesce(framework_metadata_count,0)>0,detected_framework_versions,else:array(\"Unknown\")), version_signals=coalesce(version_signals,0)\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\" and dt.agent.module.type==\"iis\" and isNotNull(host.name)\n  | fieldsAdd activity_trace=toString(trace.id)\n  | filter activity_trace in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n  | fieldsAdd activity_trace=toString(trace.id)\n| fieldsAdd raw_path=lower(coalesce(request.path,\"\")), raw_params=lower(coalesce(toString(request.parameters),\"\")), ua=lower(coalesce(request.header.user_agent,\"\"))\n| fieldsAdd raw_uri=if(raw_params==\"\" or contains(raw_path,\"?\"),raw_path,else:concat(raw_path,\"?\",raw_params))\n| fieldsAdd prepared_uri=replaceString(replaceString(replaceString(replaceString(replaceString(raw_uri,\"%u201c\",\"%e2%80%9c\"),\"%u201d\",\"%e2%80%9d\"),\"%uff02\",\"%ef%bc%82\"),\"%u2028\",\"%e2%80%a8\"),\"%u2029\",\"%e2%80%a9\")\n| fieldsAdd decoded_uri_once=coalesce(decodeUrl(prepared_uri),prepared_uri)\n| fieldsAdd decoded_uri_twice=coalesce(decodeUrl(decoded_uri_once),decoded_uri_once)\n| fieldsAdd canonical_uri=replaceString(replaceString(replaceString(decoded_uri_twice,\"\u201c\",\"\\\"\"),\"\u201d\",\"\\\"\"),\"\uff02\",\"\\\"\")\n| fieldsAdd vb_breakout=matchesRegex(canonical_uri,\"(?is).*shared\\\\s+sub\\\\s+new.*\") or contains(canonical_uri,\"#end externalsource\"), legacy_multidot=matchesRegex(canonical_uri,\"(?s).*(\\\\.\\\\.\\\\s+|\\\\.{3,})[\\\\\\\\/].*\"), webadmin_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"aspnet_webadmin\") and (contains(canonical_uri,\"default.aspx\") or contains(canonical_uri,\"default.asp\")), accountpage_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"ram-site-accountpage\") and contains(canonical_uri,\"logon.aspx\"), known_ua=contains(ua,\"nemesiis-cve-2026-142748-poc\") or contains(ua,\"nemesiis-go/1.0\")\n| fieldsAdd normalized_attempt=(vb_breakout and legacy_multidot) or webadmin_variant or accountpage_variant\n| fieldsAdd uri_hit=normalized_attempt\n    | filter uri_hit or known_ua\n    | fields activity_trace]\n  | summarize activity_susceptibility_traces=countDistinctExact(activity_trace), by:{activity_host=host.name}], sourceField:Host, lookupField:activity_host, fields:{activity_susceptibility_traces}\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\"\n  | fieldsAdd trace_key=toString(trace.id)\n  | filter trace_key in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n    | fieldsAdd trace_key=toString(trace.id)\n    | filter isNotNull(response.header.x_nemesiis) or isNotNull(response.header.x_vul_triggered) or contains(response.body,\"NEMESIIS-RCE\",caseSensitive:false) or contains(response.body,\"NEMESIIS-END\",caseSensitive:false) or contains(response.header.x_marker,\"hackedhacked\",caseSensitive:false) or contains(response.body,\"machineKey\",caseSensitive:false) or contains(response.body,\"validationKey\",caseSensitive:false) or contains(response.body,\"decryptionKey\",caseSensitive:false)\n    | fields trace_key]\n  | summarize confirmed_exploit_traces=countDistinctExact(trace_key), by:{evidence_host=host.name}], sourceField:Host, lookupField:evidence_host, fields:{confirmed_exploit_traces}\n| lookup [fetch security.events, from:now()-30m\n  | filter event.provider==\"Dynatrace\"\n  | filter in(event.type,array(\"VULNERABILITY_STATE_REPORT_EVENT\",\"VULNERABILITY_STATUS_CHANGE_EVENT\",\"VULNERABILITY_TRACKING_LINK_CHANGE_EVENT\")) and event.level==\"ENTITY\"\n  | dedup {vulnerability.display_id,affected_entity.id}, sort:{timestamp desc}\n  | filter in(\"CVE-2026-142748\",vulnerability.references.cve)\n  | expand rva_host=related_entities.host.names\n  | summarize rva_status=takeAny(vulnerability.resolution.status), by:{rva_host}], sourceField:Host, lookupField:rva_host, fields:{rva_status}\n| fieldsAdd activity_susceptibility_traces=coalesce(activity_susceptibility_traces,0), confirmed_exploit_traces=coalesce(confirmed_exploit_traces,0), rva_status=coalesce(rva_status,\"No RVA assessment\")\n| fieldsAdd VersionStatus=if(version_signals>0,\"Vulnerable\",else:if(framework_metadata_available,\"Not vulnerable\",else:if(activity_susceptibility_traces>0,\"Vulnerable\",else:if(rva_status==\"OPEN\",\"Vulnerable\",else:if(rva_status==\"RESOLVED\",\"Vulnerable (resolved)\",else:if(core_signals>0 and classic_signals==0,\"Not vulnerable\",else:\"Potentially vulnerable\")))))), ImpactStatus=if(confirmed_exploit_traces>0,\"Affected\",else:\"No exploitation evidence\")\n| fieldsAdd version_assessment_source=if(version_signals>0,\"Smartscape runtime version\",else:if(framework_metadata_available,\"Smartscape runtime version \u2014 outside vulnerable list\",else:if(activity_susceptibility_traces>0,\"NemesIIS activity fallback \u2014 runtime unknown\",else:if(rva_status!=\"No RVA assessment\",\"Optional RVA enrichment\",else:\"Insufficient runtime metadata\")))), assessment=if(ImpactStatus==\"Affected\",\"Affected \u2014 exploitation proven\",else:if(VersionStatus==\"Vulnerable\",\"Vulnerable \u2014 version exposure\",else:if(VersionStatus==\"Vulnerable (resolved)\",\"Vulnerable (resolved) \u2014 RVA remediated\",else:if(VersionStatus==\"Not vulnerable\",\"Not vulnerable \u2014 unaffected runtime\",else:\"Potentially vulnerable \u2014 version or patch unverified\"))))\n| filter in(Host,array($Host)) and in(sites,array($Site)) and in(processes,array($Process)) and in(assessment,array($Status))\n| filter VersionStatus==\"Not vulnerable\"\n| summarize value=count()"
+      },
+      "3": {
+        "davis": {
+          "davisVisualization": {
+            "isAvailable": true
+          },
+          "enabled": false
+        },
+        "querySettings": {
+          "defaultSamplingRatio": 10,
+          "defaultScanLimitGbytes": 500,
+          "enableSampling": false,
+          "maxResultMegaBytes": 1,
+          "maxResultRecords": 1000
+        },
+        "title": "# VULNERABLE",
+        "type": "data",
+        "visualization": "singleValue",
+        "visualizationSettings": {
+          "autoSelectVisualization": false,
+          "coloring": {
+            "colorRules": [
+              {
+                "color": "var(--dt-colors-charts-apdex-unacceptable-default, #d40036)",
+                "colorMode": "single-color",
+                "comparator": "\u2265",
+                "field": "value",
+                "value": 1
+              },
+              {
+                "color": "var(--dt-colors-charts-apdex-excellent-default, #009f68)",
+                "colorMode": "single-color",
+                "comparator": "<",
+                "field": "value",
+                "value": 1
+              }
+            ]
+          },
+          "singleValue": {
+            "colorThresholdTarget": "background",
+            "label": "# VULNERABLE",
+            "prefixIcon": "ActionIcon",
+            "recordField": "value",
+            "recordLabel": "# VULNERABLE",
+            "sparklineSettings": {
+              "isVisible": false
+            },
+            "trend": {
+              "isVisible": false
+            }
+          }
+        },
+        "query": "fetch logs\n| filter isNotNull(web_server.iis.site_name) and isNotNull(host.name)\n| fields Host=host.name, Site=web_server.iis.site_name, Process=dt.process_group.detected_name, source=\"IIS logs\", seen=timestamp, ClassicSignal=0, CoreSignal=0\n| append [fetch spans | filter process.executable.name==\"w3wp.exe\" and isNotNull(host.name) | fields Host=host.name, Site=splitString(dt.service.name,\":\")[0], Process=dt.process_group.detected_name, source=\"OneAgent spans\", seen=start_time, ClassicSignal=if(contains(coalesce(span.name,\"\"),\"AspNetNotifications\",caseSensitive:false),1,else:0), CoreSignal=if(contains(lower(coalesce(process.runtime.name,\"\")),\"core\") or startsWith(coalesce(process.runtime.version,\"\"),\"5.\") or startsWith(coalesce(process.runtime.version,\"\"),\"6.\") or startsWith(coalesce(process.runtime.version,\"\"),\"7.\") or startsWith(coalesce(process.runtime.version,\"\"),\"8.\") or startsWith(coalesce(process.runtime.version,\"\"),\"9.\"),1,else:0)]\n| append [timeseries iis_requests=avg(dt.runtime.iis.requests), by:{host.name} | fields Host=host.name, Site=\"\", Process=\"\", source=\"IIS metrics\", seen=now(), ClassicSignal=0, CoreSignal=0]\n| filter isNotNull(Host) and Host!=\"\"\n| summarize {sources=collectDistinct(source), sites=collectDistinct(if(source==\"IIS logs\" and Site!=\"\",Site)), processes=collectDistinct(if(Process!=\"\",Process)), classic_signals=sum(ClassicSignal), core_signals=sum(CoreSignal), last_seen=max(seen)}, by:{Host}\n| fieldsAdd sites=arrayRemoveNulls(sites), processes=arrayRemoveNulls(processes)\n| lookup [smartscapeNodes \"HOST\" | fields host_key=name, os_version=os.version, host_ip=ip], sourceField:Host, lookupField:host_key, fields:{os_version,host_ip}\n| fieldsAdd runtime_key=concat(Host,\"|\",if(arraySize(processes)>0,processes[0],else:\"\"))\n| lookup [smartscapeNodes \"PROCESS\"\n  | filter isNotNull(host.name) and isNotNull(dt.process_group.detected_name)\n  | fieldsAdd runtime_key=concat(host.name,\"|\",dt.process_group.detected_name)\n  | expand framework=process.software_technologies.dotnet\n  | fieldsAdd framework_version=coalesce(framework[version],\"\"), framework_type=coalesce(framework[type],\"\"), framework_major=toLong(splitString(coalesce(framework[version],\"\"),\".\")[0]), framework_minor=toLong(splitString(coalesce(framework[version],\"\"),\".\")[1]), framework_build=toLong(splitString(coalesce(framework[version],\"\"),\".\")[2])\n  | filter in(framework_type,array(\"DOTNET\",\"ASP_DOTNET\")) and framework_version!=\"\"\n  | fieldsAdd framework_vulnerable=(framework_major==3 and framework_minor==5) or startsWith(framework_version,\"4.6.2\") or startsWith(framework_version,\"4.7.0\") or startsWith(framework_version,\"4.7.1\") or startsWith(framework_version,\"4.7.2\") or (framework_major==4 and framework_minor==8 and framework_build<4813) or framework_version==\"4.8.1\" or startsWith(framework_version,\"4.8.1.\")\n  | summarize detected_framework_versions=collectDistinct(framework_version), framework_metadata_count=count(), version_signals=countIf(framework_vulnerable), by:{runtime_key}], sourceField:runtime_key, lookupField:runtime_key, fields:{detected_framework_versions,framework_metadata_count,version_signals}\n| fieldsAdd framework_metadata_available=coalesce(framework_metadata_count,0)>0, detected_framework_versions=if(coalesce(framework_metadata_count,0)>0,detected_framework_versions,else:array(\"Unknown\")), version_signals=coalesce(version_signals,0)\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\" and dt.agent.module.type==\"iis\" and isNotNull(host.name)\n  | fieldsAdd activity_trace=toString(trace.id)\n  | filter activity_trace in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n  | fieldsAdd activity_trace=toString(trace.id)\n| fieldsAdd raw_path=lower(coalesce(request.path,\"\")), raw_params=lower(coalesce(toString(request.parameters),\"\")), ua=lower(coalesce(request.header.user_agent,\"\"))\n| fieldsAdd raw_uri=if(raw_params==\"\" or contains(raw_path,\"?\"),raw_path,else:concat(raw_path,\"?\",raw_params))\n| fieldsAdd prepared_uri=replaceString(replaceString(replaceString(replaceString(replaceString(raw_uri,\"%u201c\",\"%e2%80%9c\"),\"%u201d\",\"%e2%80%9d\"),\"%uff02\",\"%ef%bc%82\"),\"%u2028\",\"%e2%80%a8\"),\"%u2029\",\"%e2%80%a9\")\n| fieldsAdd decoded_uri_once=coalesce(decodeUrl(prepared_uri),prepared_uri)\n| fieldsAdd decoded_uri_twice=coalesce(decodeUrl(decoded_uri_once),decoded_uri_once)\n| fieldsAdd canonical_uri=replaceString(replaceString(replaceString(decoded_uri_twice,\"\u201c\",\"\\\"\"),\"\u201d\",\"\\\"\"),\"\uff02\",\"\\\"\")\n| fieldsAdd vb_breakout=matchesRegex(canonical_uri,\"(?is).*shared\\\\s+sub\\\\s+new.*\") or contains(canonical_uri,\"#end externalsource\"), legacy_multidot=matchesRegex(canonical_uri,\"(?s).*(\\\\.\\\\.\\\\s+|\\\\.{3,})[\\\\\\\\/].*\"), webadmin_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"aspnet_webadmin\") and (contains(canonical_uri,\"default.aspx\") or contains(canonical_uri,\"default.asp\")), accountpage_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"ram-site-accountpage\") and contains(canonical_uri,\"logon.aspx\"), known_ua=contains(ua,\"nemesiis-cve-2026-142748-poc\") or contains(ua,\"nemesiis-go/1.0\")\n| fieldsAdd normalized_attempt=(vb_breakout and legacy_multidot) or webadmin_variant or accountpage_variant\n| fieldsAdd uri_hit=normalized_attempt\n    | filter uri_hit or known_ua\n    | fields activity_trace]\n  | summarize activity_susceptibility_traces=countDistinctExact(activity_trace), by:{activity_host=host.name}], sourceField:Host, lookupField:activity_host, fields:{activity_susceptibility_traces}\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\"\n  | fieldsAdd trace_key=toString(trace.id)\n  | filter trace_key in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n    | fieldsAdd trace_key=toString(trace.id)\n    | filter isNotNull(response.header.x_nemesiis) or isNotNull(response.header.x_vul_triggered) or contains(response.body,\"NEMESIIS-RCE\",caseSensitive:false) or contains(response.body,\"NEMESIIS-END\",caseSensitive:false) or contains(response.header.x_marker,\"hackedhacked\",caseSensitive:false) or contains(response.body,\"machineKey\",caseSensitive:false) or contains(response.body,\"validationKey\",caseSensitive:false) or contains(response.body,\"decryptionKey\",caseSensitive:false)\n    | fields trace_key]\n  | summarize confirmed_exploit_traces=countDistinctExact(trace_key), by:{evidence_host=host.name}], sourceField:Host, lookupField:evidence_host, fields:{confirmed_exploit_traces}\n| lookup [fetch security.events, from:now()-30m\n  | filter event.provider==\"Dynatrace\"\n  | filter in(event.type,array(\"VULNERABILITY_STATE_REPORT_EVENT\",\"VULNERABILITY_STATUS_CHANGE_EVENT\",\"VULNERABILITY_TRACKING_LINK_CHANGE_EVENT\")) and event.level==\"ENTITY\"\n  | dedup {vulnerability.display_id,affected_entity.id}, sort:{timestamp desc}\n  | filter in(\"CVE-2026-142748\",vulnerability.references.cve)\n  | expand rva_host=related_entities.host.names\n  | summarize rva_status=takeAny(vulnerability.resolution.status), by:{rva_host}], sourceField:Host, lookupField:rva_host, fields:{rva_status}\n| fieldsAdd activity_susceptibility_traces=coalesce(activity_susceptibility_traces,0), confirmed_exploit_traces=coalesce(confirmed_exploit_traces,0), rva_status=coalesce(rva_status,\"No RVA assessment\")\n| fieldsAdd VersionStatus=if(version_signals>0,\"Vulnerable\",else:if(framework_metadata_available,\"Not vulnerable\",else:if(activity_susceptibility_traces>0,\"Vulnerable\",else:if(rva_status==\"OPEN\",\"Vulnerable\",else:if(rva_status==\"RESOLVED\",\"Vulnerable (resolved)\",else:if(core_signals>0 and classic_signals==0,\"Not vulnerable\",else:\"Potentially vulnerable\")))))), ImpactStatus=if(confirmed_exploit_traces>0,\"Affected\",else:\"No exploitation evidence\")\n| fieldsAdd version_assessment_source=if(version_signals>0,\"Smartscape runtime version\",else:if(framework_metadata_available,\"Smartscape runtime version \u2014 outside vulnerable list\",else:if(activity_susceptibility_traces>0,\"NemesIIS activity fallback \u2014 runtime unknown\",else:if(rva_status!=\"No RVA assessment\",\"Optional RVA enrichment\",else:\"Insufficient runtime metadata\")))), assessment=if(ImpactStatus==\"Affected\",\"Affected \u2014 exploitation proven\",else:if(VersionStatus==\"Vulnerable\",\"Vulnerable \u2014 version exposure\",else:if(VersionStatus==\"Vulnerable (resolved)\",\"Vulnerable (resolved) \u2014 RVA remediated\",else:if(VersionStatus==\"Not vulnerable\",\"Not vulnerable \u2014 unaffected runtime\",else:\"Potentially vulnerable \u2014 version or patch unverified\"))))\n| filter in(Host,array($Host)) and in(sites,array($Site)) and in(processes,array($Process)) and in(assessment,array($Status))\n| filter VersionStatus==\"Vulnerable\"\n| summarize value=count()"
+      },
+      "4": {
+        "davis": {
+          "davisVisualization": {
+            "isAvailable": true
+          },
+          "enabled": false
+        },
+        "querySettings": {
+          "defaultSamplingRatio": 10,
+          "defaultScanLimitGbytes": 500,
+          "enableSampling": false,
+          "maxResultMegaBytes": 1,
+          "maxResultRecords": 1000
+        },
+        "title": "# AFFECTED",
+        "type": "data",
+        "visualization": "singleValue",
+        "visualizationSettings": {
+          "autoSelectVisualization": false,
+          "coloring": {
+            "colorRules": [
+              {
+                "color": "var(--dt-colors-charts-apdex-unacceptable-default, #d40036)",
+                "colorMode": "single-color",
+                "comparator": "\u2265",
+                "field": "value",
+                "value": 1
+              },
+              {
+                "color": "var(--dt-colors-charts-apdex-excellent-default, #009f68)",
+                "colorMode": "single-color",
+                "comparator": "<",
+                "field": "value",
+                "value": 1
+              }
+            ]
+          },
+          "singleValue": {
+            "colorThresholdTarget": "background",
+            "label": "# AFFECTED",
+            "prefixIcon": "ActionIcon",
+            "recordField": "value",
+            "recordLabel": "# AFFECTED",
+            "sparklineSettings": {
+              "isVisible": false
+            },
+            "trend": {
+              "isVisible": false
+            }
+          }
+        },
+        "query": "fetch logs\n| filter isNotNull(web_server.iis.site_name) and isNotNull(host.name)\n| fields Host=host.name, Site=web_server.iis.site_name, Process=dt.process_group.detected_name, source=\"IIS logs\", seen=timestamp, ClassicSignal=0, CoreSignal=0\n| append [fetch spans | filter process.executable.name==\"w3wp.exe\" and isNotNull(host.name) | fields Host=host.name, Site=splitString(dt.service.name,\":\")[0], Process=dt.process_group.detected_name, source=\"OneAgent spans\", seen=start_time, ClassicSignal=if(contains(coalesce(span.name,\"\"),\"AspNetNotifications\",caseSensitive:false),1,else:0), CoreSignal=if(contains(lower(coalesce(process.runtime.name,\"\")),\"core\") or startsWith(coalesce(process.runtime.version,\"\"),\"5.\") or startsWith(coalesce(process.runtime.version,\"\"),\"6.\") or startsWith(coalesce(process.runtime.version,\"\"),\"7.\") or startsWith(coalesce(process.runtime.version,\"\"),\"8.\") or startsWith(coalesce(process.runtime.version,\"\"),\"9.\"),1,else:0)]\n| append [timeseries iis_requests=avg(dt.runtime.iis.requests), by:{host.name} | fields Host=host.name, Site=\"\", Process=\"\", source=\"IIS metrics\", seen=now(), ClassicSignal=0, CoreSignal=0]\n| filter isNotNull(Host) and Host!=\"\"\n| summarize {sources=collectDistinct(source), sites=collectDistinct(if(source==\"IIS logs\" and Site!=\"\",Site)), processes=collectDistinct(if(Process!=\"\",Process)), classic_signals=sum(ClassicSignal), core_signals=sum(CoreSignal), last_seen=max(seen)}, by:{Host}\n| fieldsAdd sites=arrayRemoveNulls(sites), processes=arrayRemoveNulls(processes)\n| lookup [smartscapeNodes \"HOST\" | fields host_key=name, os_version=os.version, host_ip=ip], sourceField:Host, lookupField:host_key, fields:{os_version,host_ip}\n| fieldsAdd runtime_key=concat(Host,\"|\",if(arraySize(processes)>0,processes[0],else:\"\"))\n| lookup [smartscapeNodes \"PROCESS\"\n  | filter isNotNull(host.name) and isNotNull(dt.process_group.detected_name)\n  | fieldsAdd runtime_key=concat(host.name,\"|\",dt.process_group.detected_name)\n  | expand framework=process.software_technologies.dotnet\n  | fieldsAdd framework_version=coalesce(framework[version],\"\"), framework_type=coalesce(framework[type],\"\"), framework_major=toLong(splitString(coalesce(framework[version],\"\"),\".\")[0]), framework_minor=toLong(splitString(coalesce(framework[version],\"\"),\".\")[1]), framework_build=toLong(splitString(coalesce(framework[version],\"\"),\".\")[2])\n  | filter in(framework_type,array(\"DOTNET\",\"ASP_DOTNET\")) and framework_version!=\"\"\n  | fieldsAdd framework_vulnerable=(framework_major==3 and framework_minor==5) or startsWith(framework_version,\"4.6.2\") or startsWith(framework_version,\"4.7.0\") or startsWith(framework_version,\"4.7.1\") or startsWith(framework_version,\"4.7.2\") or (framework_major==4 and framework_minor==8 and framework_build<4813) or framework_version==\"4.8.1\" or startsWith(framework_version,\"4.8.1.\")\n  | summarize detected_framework_versions=collectDistinct(framework_version), framework_metadata_count=count(), version_signals=countIf(framework_vulnerable), by:{runtime_key}], sourceField:runtime_key, lookupField:runtime_key, fields:{detected_framework_versions,framework_metadata_count,version_signals}\n| fieldsAdd framework_metadata_available=coalesce(framework_metadata_count,0)>0, detected_framework_versions=if(coalesce(framework_metadata_count,0)>0,detected_framework_versions,else:array(\"Unknown\")), version_signals=coalesce(version_signals,0)\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\" and dt.agent.module.type==\"iis\" and isNotNull(host.name)\n  | fieldsAdd activity_trace=toString(trace.id)\n  | filter activity_trace in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n  | fieldsAdd activity_trace=toString(trace.id)\n| fieldsAdd raw_path=lower(coalesce(request.path,\"\")), raw_params=lower(coalesce(toString(request.parameters),\"\")), ua=lower(coalesce(request.header.user_agent,\"\"))\n| fieldsAdd raw_uri=if(raw_params==\"\" or contains(raw_path,\"?\"),raw_path,else:concat(raw_path,\"?\",raw_params))\n| fieldsAdd prepared_uri=replaceString(replaceString(replaceString(replaceString(replaceString(raw_uri,\"%u201c\",\"%e2%80%9c\"),\"%u201d\",\"%e2%80%9d\"),\"%uff02\",\"%ef%bc%82\"),\"%u2028\",\"%e2%80%a8\"),\"%u2029\",\"%e2%80%a9\")\n| fieldsAdd decoded_uri_once=coalesce(decodeUrl(prepared_uri),prepared_uri)\n| fieldsAdd decoded_uri_twice=coalesce(decodeUrl(decoded_uri_once),decoded_uri_once)\n| fieldsAdd canonical_uri=replaceString(replaceString(replaceString(decoded_uri_twice,\"\u201c\",\"\\\"\"),\"\u201d\",\"\\\"\"),\"\uff02\",\"\\\"\")\n| fieldsAdd vb_breakout=matchesRegex(canonical_uri,\"(?is).*shared\\\\s+sub\\\\s+new.*\") or contains(canonical_uri,\"#end externalsource\"), legacy_multidot=matchesRegex(canonical_uri,\"(?s).*(\\\\.\\\\.\\\\s+|\\\\.{3,})[\\\\\\\\/].*\"), webadmin_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"aspnet_webadmin\") and (contains(canonical_uri,\"default.aspx\") or contains(canonical_uri,\"default.asp\")), accountpage_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"ram-site-accountpage\") and contains(canonical_uri,\"logon.aspx\"), known_ua=contains(ua,\"nemesiis-cve-2026-142748-poc\") or contains(ua,\"nemesiis-go/1.0\")\n| fieldsAdd normalized_attempt=(vb_breakout and legacy_multidot) or webadmin_variant or accountpage_variant\n| fieldsAdd uri_hit=normalized_attempt\n    | filter uri_hit or known_ua\n    | fields activity_trace]\n  | summarize activity_susceptibility_traces=countDistinctExact(activity_trace), by:{activity_host=host.name}], sourceField:Host, lookupField:activity_host, fields:{activity_susceptibility_traces}\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\"\n  | fieldsAdd trace_key=toString(trace.id)\n  | filter trace_key in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n    | fieldsAdd trace_key=toString(trace.id)\n    | filter isNotNull(response.header.x_nemesiis) or isNotNull(response.header.x_vul_triggered) or contains(response.body,\"NEMESIIS-RCE\",caseSensitive:false) or contains(response.body,\"NEMESIIS-END\",caseSensitive:false) or contains(response.header.x_marker,\"hackedhacked\",caseSensitive:false) or contains(response.body,\"machineKey\",caseSensitive:false) or contains(response.body,\"validationKey\",caseSensitive:false) or contains(response.body,\"decryptionKey\",caseSensitive:false)\n    | fields trace_key]\n  | summarize confirmed_exploit_traces=countDistinctExact(trace_key), by:{evidence_host=host.name}], sourceField:Host, lookupField:evidence_host, fields:{confirmed_exploit_traces}\n| lookup [fetch security.events, from:now()-30m\n  | filter event.provider==\"Dynatrace\"\n  | filter in(event.type,array(\"VULNERABILITY_STATE_REPORT_EVENT\",\"VULNERABILITY_STATUS_CHANGE_EVENT\",\"VULNERABILITY_TRACKING_LINK_CHANGE_EVENT\")) and event.level==\"ENTITY\"\n  | dedup {vulnerability.display_id,affected_entity.id}, sort:{timestamp desc}\n  | filter in(\"CVE-2026-142748\",vulnerability.references.cve)\n  | expand rva_host=related_entities.host.names\n  | summarize rva_status=takeAny(vulnerability.resolution.status), by:{rva_host}], sourceField:Host, lookupField:rva_host, fields:{rva_status}\n| fieldsAdd activity_susceptibility_traces=coalesce(activity_susceptibility_traces,0), confirmed_exploit_traces=coalesce(confirmed_exploit_traces,0), rva_status=coalesce(rva_status,\"No RVA assessment\")\n| fieldsAdd VersionStatus=if(version_signals>0,\"Vulnerable\",else:if(framework_metadata_available,\"Not vulnerable\",else:if(activity_susceptibility_traces>0,\"Vulnerable\",else:if(rva_status==\"OPEN\",\"Vulnerable\",else:if(rva_status==\"RESOLVED\",\"Vulnerable (resolved)\",else:if(core_signals>0 and classic_signals==0,\"Not vulnerable\",else:\"Potentially vulnerable\")))))), ImpactStatus=if(confirmed_exploit_traces>0,\"Affected\",else:\"No exploitation evidence\")\n| fieldsAdd version_assessment_source=if(version_signals>0,\"Smartscape runtime version\",else:if(framework_metadata_available,\"Smartscape runtime version \u2014 outside vulnerable list\",else:if(activity_susceptibility_traces>0,\"NemesIIS activity fallback \u2014 runtime unknown\",else:if(rva_status!=\"No RVA assessment\",\"Optional RVA enrichment\",else:\"Insufficient runtime metadata\")))), assessment=if(ImpactStatus==\"Affected\",\"Affected \u2014 exploitation proven\",else:if(VersionStatus==\"Vulnerable\",\"Vulnerable \u2014 version exposure\",else:if(VersionStatus==\"Vulnerable (resolved)\",\"Vulnerable (resolved) \u2014 RVA remediated\",else:if(VersionStatus==\"Not vulnerable\",\"Not vulnerable \u2014 unaffected runtime\",else:\"Potentially vulnerable \u2014 version or patch unverified\"))))\n| filter in(Host,array($Host)) and in(sites,array($Site)) and in(processes,array($Process)) and in(assessment,array($Status))\n| filter ImpactStatus==\"Affected\"\n| summarize value=count()"
+      },
+      "5": {
+        "davis": {
+          "davisVisualization": {
+            "isAvailable": true
+          },
+          "enabled": false
+        },
+        "querySettings": {
+          "defaultSamplingRatio": 10,
+          "defaultScanLimitGbytes": 500,
+          "enableSampling": false,
+          "maxResultMegaBytes": 1,
+          "maxResultRecords": 1000
+        },
+        "title": "# POTENTIALLY VULNERABLE",
+        "type": "data",
+        "visualization": "singleValue",
+        "visualizationSettings": {
+          "autoSelectVisualization": false,
+          "coloring": {
+            "colorRules": [
+              {
+                "color": "var(--dt-colors-charts-status-warning-default, #EEA53C)",
+                "colorMode": "single-color",
+                "comparator": "\u2265",
+                "field": "value",
+                "value": 1
+              },
+              {
+                "color": "var(--dt-colors-charts-apdex-excellent-default, #009f68)",
+                "colorMode": "single-color",
+                "comparator": "<",
+                "field": "value",
+                "value": 1
+              }
+            ]
+          },
+          "singleValue": {
+            "colorThresholdTarget": "background",
+            "label": "# POTENTIALLY VULNERABLE",
+            "prefixIcon": "ActionIcon",
+            "recordField": "value",
+            "recordLabel": "# POTENTIALLY VULNERABLE",
+            "sparklineSettings": {
+              "isVisible": false
+            },
+            "trend": {
+              "isVisible": false
+            }
+          }
+        },
+        "query": "fetch logs\n| filter isNotNull(web_server.iis.site_name) and isNotNull(host.name)\n| fields Host=host.name, Site=web_server.iis.site_name, Process=dt.process_group.detected_name, source=\"IIS logs\", seen=timestamp, ClassicSignal=0, CoreSignal=0\n| append [fetch spans | filter process.executable.name==\"w3wp.exe\" and isNotNull(host.name) | fields Host=host.name, Site=splitString(dt.service.name,\":\")[0], Process=dt.process_group.detected_name, source=\"OneAgent spans\", seen=start_time, ClassicSignal=if(contains(coalesce(span.name,\"\"),\"AspNetNotifications\",caseSensitive:false),1,else:0), CoreSignal=if(contains(lower(coalesce(process.runtime.name,\"\")),\"core\") or startsWith(coalesce(process.runtime.version,\"\"),\"5.\") or startsWith(coalesce(process.runtime.version,\"\"),\"6.\") or startsWith(coalesce(process.runtime.version,\"\"),\"7.\") or startsWith(coalesce(process.runtime.version,\"\"),\"8.\") or startsWith(coalesce(process.runtime.version,\"\"),\"9.\"),1,else:0)]\n| append [timeseries iis_requests=avg(dt.runtime.iis.requests), by:{host.name} | fields Host=host.name, Site=\"\", Process=\"\", source=\"IIS metrics\", seen=now(), ClassicSignal=0, CoreSignal=0]\n| filter isNotNull(Host) and Host!=\"\"\n| summarize {sources=collectDistinct(source), sites=collectDistinct(if(source==\"IIS logs\" and Site!=\"\",Site)), processes=collectDistinct(if(Process!=\"\",Process)), classic_signals=sum(ClassicSignal), core_signals=sum(CoreSignal), last_seen=max(seen)}, by:{Host}\n| fieldsAdd sites=arrayRemoveNulls(sites), processes=arrayRemoveNulls(processes)\n| lookup [smartscapeNodes \"HOST\" | fields host_key=name, os_version=os.version, host_ip=ip], sourceField:Host, lookupField:host_key, fields:{os_version,host_ip}\n| fieldsAdd runtime_key=concat(Host,\"|\",if(arraySize(processes)>0,processes[0],else:\"\"))\n| lookup [smartscapeNodes \"PROCESS\"\n  | filter isNotNull(host.name) and isNotNull(dt.process_group.detected_name)\n  | fieldsAdd runtime_key=concat(host.name,\"|\",dt.process_group.detected_name)\n  | expand framework=process.software_technologies.dotnet\n  | fieldsAdd framework_version=coalesce(framework[version],\"\"), framework_type=coalesce(framework[type],\"\"), framework_major=toLong(splitString(coalesce(framework[version],\"\"),\".\")[0]), framework_minor=toLong(splitString(coalesce(framework[version],\"\"),\".\")[1]), framework_build=toLong(splitString(coalesce(framework[version],\"\"),\".\")[2])\n  | filter in(framework_type,array(\"DOTNET\",\"ASP_DOTNET\")) and framework_version!=\"\"\n  | fieldsAdd framework_vulnerable=(framework_major==3 and framework_minor==5) or startsWith(framework_version,\"4.6.2\") or startsWith(framework_version,\"4.7.0\") or startsWith(framework_version,\"4.7.1\") or startsWith(framework_version,\"4.7.2\") or (framework_major==4 and framework_minor==8 and framework_build<4813) or framework_version==\"4.8.1\" or startsWith(framework_version,\"4.8.1.\")\n  | summarize detected_framework_versions=collectDistinct(framework_version), framework_metadata_count=count(), version_signals=countIf(framework_vulnerable), by:{runtime_key}], sourceField:runtime_key, lookupField:runtime_key, fields:{detected_framework_versions,framework_metadata_count,version_signals}\n| fieldsAdd framework_metadata_available=coalesce(framework_metadata_count,0)>0, detected_framework_versions=if(coalesce(framework_metadata_count,0)>0,detected_framework_versions,else:array(\"Unknown\")), version_signals=coalesce(version_signals,0)\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\" and dt.agent.module.type==\"iis\" and isNotNull(host.name)\n  | fieldsAdd activity_trace=toString(trace.id)\n  | filter activity_trace in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n  | fieldsAdd activity_trace=toString(trace.id)\n| fieldsAdd raw_path=lower(coalesce(request.path,\"\")), raw_params=lower(coalesce(toString(request.parameters),\"\")), ua=lower(coalesce(request.header.user_agent,\"\"))\n| fieldsAdd raw_uri=if(raw_params==\"\" or contains(raw_path,\"?\"),raw_path,else:concat(raw_path,\"?\",raw_params))\n| fieldsAdd prepared_uri=replaceString(replaceString(replaceString(replaceString(replaceString(raw_uri,\"%u201c\",\"%e2%80%9c\"),\"%u201d\",\"%e2%80%9d\"),\"%uff02\",\"%ef%bc%82\"),\"%u2028\",\"%e2%80%a8\"),\"%u2029\",\"%e2%80%a9\")\n| fieldsAdd decoded_uri_once=coalesce(decodeUrl(prepared_uri),prepared_uri)\n| fieldsAdd decoded_uri_twice=coalesce(decodeUrl(decoded_uri_once),decoded_uri_once)\n| fieldsAdd canonical_uri=replaceString(replaceString(replaceString(decoded_uri_twice,\"\u201c\",\"\\\"\"),\"\u201d\",\"\\\"\"),\"\uff02\",\"\\\"\")\n| fieldsAdd vb_breakout=matchesRegex(canonical_uri,\"(?is).*shared\\\\s+sub\\\\s+new.*\") or contains(canonical_uri,\"#end externalsource\"), legacy_multidot=matchesRegex(canonical_uri,\"(?s).*(\\\\.\\\\.\\\\s+|\\\\.{3,})[\\\\\\\\/].*\"), webadmin_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"aspnet_webadmin\") and (contains(canonical_uri,\"default.aspx\") or contains(canonical_uri,\"default.asp\")), accountpage_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"ram-site-accountpage\") and contains(canonical_uri,\"logon.aspx\"), known_ua=contains(ua,\"nemesiis-cve-2026-142748-poc\") or contains(ua,\"nemesiis-go/1.0\")\n| fieldsAdd normalized_attempt=(vb_breakout and legacy_multidot) or webadmin_variant or accountpage_variant\n| fieldsAdd uri_hit=normalized_attempt\n    | filter uri_hit or known_ua\n    | fields activity_trace]\n  | summarize activity_susceptibility_traces=countDistinctExact(activity_trace), by:{activity_host=host.name}], sourceField:Host, lookupField:activity_host, fields:{activity_susceptibility_traces}\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\"\n  | fieldsAdd trace_key=toString(trace.id)\n  | filter trace_key in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n    | fieldsAdd trace_key=toString(trace.id)\n    | filter isNotNull(response.header.x_nemesiis) or isNotNull(response.header.x_vul_triggered) or contains(response.body,\"NEMESIIS-RCE\",caseSensitive:false) or contains(response.body,\"NEMESIIS-END\",caseSensitive:false) or contains(response.header.x_marker,\"hackedhacked\",caseSensitive:false) or contains(response.body,\"machineKey\",caseSensitive:false) or contains(response.body,\"validationKey\",caseSensitive:false) or contains(response.body,\"decryptionKey\",caseSensitive:false)\n    | fields trace_key]\n  | summarize confirmed_exploit_traces=countDistinctExact(trace_key), by:{evidence_host=host.name}], sourceField:Host, lookupField:evidence_host, fields:{confirmed_exploit_traces}\n| lookup [fetch security.events, from:now()-30m\n  | filter event.provider==\"Dynatrace\"\n  | filter in(event.type,array(\"VULNERABILITY_STATE_REPORT_EVENT\",\"VULNERABILITY_STATUS_CHANGE_EVENT\",\"VULNERABILITY_TRACKING_LINK_CHANGE_EVENT\")) and event.level==\"ENTITY\"\n  | dedup {vulnerability.display_id,affected_entity.id}, sort:{timestamp desc}\n  | filter in(\"CVE-2026-142748\",vulnerability.references.cve)\n  | expand rva_host=related_entities.host.names\n  | summarize rva_status=takeAny(vulnerability.resolution.status), by:{rva_host}], sourceField:Host, lookupField:rva_host, fields:{rva_status}\n| fieldsAdd activity_susceptibility_traces=coalesce(activity_susceptibility_traces,0), confirmed_exploit_traces=coalesce(confirmed_exploit_traces,0), rva_status=coalesce(rva_status,\"No RVA assessment\")\n| fieldsAdd VersionStatus=if(version_signals>0,\"Vulnerable\",else:if(framework_metadata_available,\"Not vulnerable\",else:if(activity_susceptibility_traces>0,\"Vulnerable\",else:if(rva_status==\"OPEN\",\"Vulnerable\",else:if(rva_status==\"RESOLVED\",\"Vulnerable (resolved)\",else:if(core_signals>0 and classic_signals==0,\"Not vulnerable\",else:\"Potentially vulnerable\")))))), ImpactStatus=if(confirmed_exploit_traces>0,\"Affected\",else:\"No exploitation evidence\")\n| fieldsAdd version_assessment_source=if(version_signals>0,\"Smartscape runtime version\",else:if(framework_metadata_available,\"Smartscape runtime version \u2014 outside vulnerable list\",else:if(activity_susceptibility_traces>0,\"NemesIIS activity fallback \u2014 runtime unknown\",else:if(rva_status!=\"No RVA assessment\",\"Optional RVA enrichment\",else:\"Insufficient runtime metadata\")))), assessment=if(ImpactStatus==\"Affected\",\"Affected \u2014 exploitation proven\",else:if(VersionStatus==\"Vulnerable\",\"Vulnerable \u2014 version exposure\",else:if(VersionStatus==\"Vulnerable (resolved)\",\"Vulnerable (resolved) \u2014 RVA remediated\",else:if(VersionStatus==\"Not vulnerable\",\"Not vulnerable \u2014 unaffected runtime\",else:\"Potentially vulnerable \u2014 version or patch unverified\"))))\n| filter in(Host,array($Host)) and in(sites,array($Site)) and in(processes,array($Process)) and in(assessment,array($Status))\n| filter VersionStatus==\"Potentially vulnerable\"\n| summarize value=count()"
+      },
+      "6": {
+        "davis": {
+          "davisVisualization": {
+            "isAvailable": true
+          },
+          "enabled": false
+        },
+        "querySettings": {
+          "defaultSamplingRatio": 10,
+          "defaultScanLimitGbytes": 500,
+          "enableSampling": false,
+          "maxResultMegaBytes": 1,
+          "maxResultRecords": 1000
+        },
+        "title": "Affected IIS servers by host \u2014 exploitation proof",
+        "type": "data",
+        "visualization": "treemap",
+        "visualizationSettings": {
+          "autoSelectVisualization": false,
+          "dataMapping": {
+            "nodes": "Host"
+          },
+          "legend": {
+            "showLegend": false
+          }
+        },
+        "query": "fetch logs\n| filter isNotNull(web_server.iis.site_name) and isNotNull(host.name)\n| fields Host=host.name, Site=web_server.iis.site_name, Process=dt.process_group.detected_name, source=\"IIS logs\", seen=timestamp, ClassicSignal=0, CoreSignal=0\n| append [fetch spans | filter process.executable.name==\"w3wp.exe\" and isNotNull(host.name) | fields Host=host.name, Site=splitString(dt.service.name,\":\")[0], Process=dt.process_group.detected_name, source=\"OneAgent spans\", seen=start_time, ClassicSignal=if(contains(coalesce(span.name,\"\"),\"AspNetNotifications\",caseSensitive:false),1,else:0), CoreSignal=if(contains(lower(coalesce(process.runtime.name,\"\")),\"core\") or startsWith(coalesce(process.runtime.version,\"\"),\"5.\") or startsWith(coalesce(process.runtime.version,\"\"),\"6.\") or startsWith(coalesce(process.runtime.version,\"\"),\"7.\") or startsWith(coalesce(process.runtime.version,\"\"),\"8.\") or startsWith(coalesce(process.runtime.version,\"\"),\"9.\"),1,else:0)]\n| append [timeseries iis_requests=avg(dt.runtime.iis.requests), by:{host.name} | fields Host=host.name, Site=\"\", Process=\"\", source=\"IIS metrics\", seen=now(), ClassicSignal=0, CoreSignal=0]\n| filter isNotNull(Host) and Host!=\"\"\n| summarize {sources=collectDistinct(source), sites=collectDistinct(if(source==\"IIS logs\" and Site!=\"\",Site)), processes=collectDistinct(if(Process!=\"\",Process)), classic_signals=sum(ClassicSignal), core_signals=sum(CoreSignal), last_seen=max(seen)}, by:{Host}\n| fieldsAdd sites=arrayRemoveNulls(sites), processes=arrayRemoveNulls(processes)\n| lookup [smartscapeNodes \"HOST\" | fields host_key=name, os_version=os.version, host_ip=ip], sourceField:Host, lookupField:host_key, fields:{os_version,host_ip}\n| fieldsAdd runtime_key=concat(Host,\"|\",if(arraySize(processes)>0,processes[0],else:\"\"))\n| lookup [smartscapeNodes \"PROCESS\"\n  | filter isNotNull(host.name) and isNotNull(dt.process_group.detected_name)\n  | fieldsAdd runtime_key=concat(host.name,\"|\",dt.process_group.detected_name)\n  | expand framework=process.software_technologies.dotnet\n  | fieldsAdd framework_version=coalesce(framework[version],\"\"), framework_type=coalesce(framework[type],\"\"), framework_major=toLong(splitString(coalesce(framework[version],\"\"),\".\")[0]), framework_minor=toLong(splitString(coalesce(framework[version],\"\"),\".\")[1]), framework_build=toLong(splitString(coalesce(framework[version],\"\"),\".\")[2])\n  | filter in(framework_type,array(\"DOTNET\",\"ASP_DOTNET\")) and framework_version!=\"\"\n  | fieldsAdd framework_vulnerable=(framework_major==3 and framework_minor==5) or startsWith(framework_version,\"4.6.2\") or startsWith(framework_version,\"4.7.0\") or startsWith(framework_version,\"4.7.1\") or startsWith(framework_version,\"4.7.2\") or (framework_major==4 and framework_minor==8 and framework_build<4813) or framework_version==\"4.8.1\" or startsWith(framework_version,\"4.8.1.\")\n  | summarize detected_framework_versions=collectDistinct(framework_version), framework_metadata_count=count(), version_signals=countIf(framework_vulnerable), by:{runtime_key}], sourceField:runtime_key, lookupField:runtime_key, fields:{detected_framework_versions,framework_metadata_count,version_signals}\n| fieldsAdd framework_metadata_available=coalesce(framework_metadata_count,0)>0, detected_framework_versions=if(coalesce(framework_metadata_count,0)>0,detected_framework_versions,else:array(\"Unknown\")), version_signals=coalesce(version_signals,0)\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\" and dt.agent.module.type==\"iis\" and isNotNull(host.name)\n  | fieldsAdd activity_trace=toString(trace.id)\n  | filter activity_trace in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n  | fieldsAdd activity_trace=toString(trace.id)\n| fieldsAdd raw_path=lower(coalesce(request.path,\"\")), raw_params=lower(coalesce(toString(request.parameters),\"\")), ua=lower(coalesce(request.header.user_agent,\"\"))\n| fieldsAdd raw_uri=if(raw_params==\"\" or contains(raw_path,\"?\"),raw_path,else:concat(raw_path,\"?\",raw_params))\n| fieldsAdd prepared_uri=replaceString(replaceString(replaceString(replaceString(replaceString(raw_uri,\"%u201c\",\"%e2%80%9c\"),\"%u201d\",\"%e2%80%9d\"),\"%uff02\",\"%ef%bc%82\"),\"%u2028\",\"%e2%80%a8\"),\"%u2029\",\"%e2%80%a9\")\n| fieldsAdd decoded_uri_once=coalesce(decodeUrl(prepared_uri),prepared_uri)\n| fieldsAdd decoded_uri_twice=coalesce(decodeUrl(decoded_uri_once),decoded_uri_once)\n| fieldsAdd canonical_uri=replaceString(replaceString(replaceString(decoded_uri_twice,\"\u201c\",\"\\\"\"),\"\u201d\",\"\\\"\"),\"\uff02\",\"\\\"\")\n| fieldsAdd vb_breakout=matchesRegex(canonical_uri,\"(?is).*shared\\\\s+sub\\\\s+new.*\") or contains(canonical_uri,\"#end externalsource\"), legacy_multidot=matchesRegex(canonical_uri,\"(?s).*(\\\\.\\\\.\\\\s+|\\\\.{3,})[\\\\\\\\/].*\"), webadmin_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"aspnet_webadmin\") and (contains(canonical_uri,\"default.aspx\") or contains(canonical_uri,\"default.asp\")), accountpage_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"ram-site-accountpage\") and contains(canonical_uri,\"logon.aspx\"), known_ua=contains(ua,\"nemesiis-cve-2026-142748-poc\") or contains(ua,\"nemesiis-go/1.0\")\n| fieldsAdd normalized_attempt=(vb_breakout and legacy_multidot) or webadmin_variant or accountpage_variant\n| fieldsAdd uri_hit=normalized_attempt\n    | filter uri_hit or known_ua\n    | fields activity_trace]\n  | summarize activity_susceptibility_traces=countDistinctExact(activity_trace), by:{activity_host=host.name}], sourceField:Host, lookupField:activity_host, fields:{activity_susceptibility_traces}\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\"\n  | fieldsAdd trace_key=toString(trace.id)\n  | filter trace_key in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n    | fieldsAdd trace_key=toString(trace.id)\n    | filter isNotNull(response.header.x_nemesiis) or isNotNull(response.header.x_vul_triggered) or contains(response.body,\"NEMESIIS-RCE\",caseSensitive:false) or contains(response.body,\"NEMESIIS-END\",caseSensitive:false) or contains(response.header.x_marker,\"hackedhacked\",caseSensitive:false) or contains(response.body,\"machineKey\",caseSensitive:false) or contains(response.body,\"validationKey\",caseSensitive:false) or contains(response.body,\"decryptionKey\",caseSensitive:false)\n    | fields trace_key]\n  | summarize confirmed_exploit_traces=countDistinctExact(trace_key), by:{evidence_host=host.name}], sourceField:Host, lookupField:evidence_host, fields:{confirmed_exploit_traces}\n| lookup [fetch security.events, from:now()-30m\n  | filter event.provider==\"Dynatrace\"\n  | filter in(event.type,array(\"VULNERABILITY_STATE_REPORT_EVENT\",\"VULNERABILITY_STATUS_CHANGE_EVENT\",\"VULNERABILITY_TRACKING_LINK_CHANGE_EVENT\")) and event.level==\"ENTITY\"\n  | dedup {vulnerability.display_id,affected_entity.id}, sort:{timestamp desc}\n  | filter in(\"CVE-2026-142748\",vulnerability.references.cve)\n  | expand rva_host=related_entities.host.names\n  | summarize rva_status=takeAny(vulnerability.resolution.status), by:{rva_host}], sourceField:Host, lookupField:rva_host, fields:{rva_status}\n| fieldsAdd activity_susceptibility_traces=coalesce(activity_susceptibility_traces,0), confirmed_exploit_traces=coalesce(confirmed_exploit_traces,0), rva_status=coalesce(rva_status,\"No RVA assessment\")\n| fieldsAdd VersionStatus=if(version_signals>0,\"Vulnerable\",else:if(framework_metadata_available,\"Not vulnerable\",else:if(activity_susceptibility_traces>0,\"Vulnerable\",else:if(rva_status==\"OPEN\",\"Vulnerable\",else:if(rva_status==\"RESOLVED\",\"Vulnerable (resolved)\",else:if(core_signals>0 and classic_signals==0,\"Not vulnerable\",else:\"Potentially vulnerable\")))))), ImpactStatus=if(confirmed_exploit_traces>0,\"Affected\",else:\"No exploitation evidence\")\n| fieldsAdd version_assessment_source=if(version_signals>0,\"Smartscape runtime version\",else:if(framework_metadata_available,\"Smartscape runtime version \u2014 outside vulnerable list\",else:if(activity_susceptibility_traces>0,\"NemesIIS activity fallback \u2014 runtime unknown\",else:if(rva_status!=\"No RVA assessment\",\"Optional RVA enrichment\",else:\"Insufficient runtime metadata\")))), assessment=if(ImpactStatus==\"Affected\",\"Affected \u2014 exploitation proven\",else:if(VersionStatus==\"Vulnerable\",\"Vulnerable \u2014 version exposure\",else:if(VersionStatus==\"Vulnerable (resolved)\",\"Vulnerable (resolved) \u2014 RVA remediated\",else:if(VersionStatus==\"Not vulnerable\",\"Not vulnerable \u2014 unaffected runtime\",else:\"Potentially vulnerable \u2014 version or patch unverified\"))))\n| filter in(Host,array($Host)) and in(sites,array($Site)) and in(processes,array($Process)) and in(assessment,array($Status))\n| filter ImpactStatus==\"Affected\"\n| fieldsAdd exploit_evidence=if(confirmed_exploit_traces>0,confirmed_exploit_traces,else:1)\n| fields Host, exploit_evidence"
+      },
+      "7": {
+        "davis": {
+          "davisVisualization": {
+            "isAvailable": true
+          },
+          "enabled": false
+        },
+        "querySettings": {
+          "defaultSamplingRatio": 10,
+          "defaultScanLimitGbytes": 500,
+          "enableSampling": false,
+          "maxResultMegaBytes": 1,
+          "maxResultRecords": 1000
+        },
+        "title": "Confirmed vulnerable IIS processes \u2014 version exposure",
+        "type": "data",
+        "visualization": "table",
+        "visualizationSettings": {
+          "autoSelectVisualization": false,
+          "coloring": {
+            "colorRules": [
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-critical-default, #C62239)",
+                "field": "VersionStatus",
+                "metadata": {
+                  "applyTo": "cell",
+                  "fields": [
+                    "VersionStatus"
+                  ]
+                },
+                "value": "Vulnerable"
+              }
+            ]
+          },
+          "table": {
+            "hideColumnsForLargeResults": false
+          }
+        },
+        "query": "fetch spans\n| filter process.executable.name==\"w3wp.exe\" and dt.agent.module.type==\"iis\" and isNotNull(host.name) and isNotNull(dt.process_group.detected_name)\n| fieldsAdd Host=host.name, Process=dt.process_group.detected_name, Site=splitString(dt.service.name,\":\")[0], trace_key=toString(trace.id), runtime_key=concat(host.name,\"|\",dt.process_group.detected_name)\n| filter in(Host,array($Host)) and in(Process,array($Process)) and in(Site,array($Site)) and in(\"Vulnerable \u2014 version exposure\",array($Status))\n| lookup [smartscapeNodes \"PROCESS\"\n  | filter isNotNull(host.name) and isNotNull(dt.process_group.detected_name)\n  | fieldsAdd runtime_key=concat(host.name,\"|\",dt.process_group.detected_name)\n  | expand framework=process.software_technologies.dotnet\n  | fieldsAdd framework_version=coalesce(framework[version],\"\"), framework_type=coalesce(framework[type],\"\"), framework_major=toLong(splitString(coalesce(framework[version],\"\"),\".\")[0]), framework_minor=toLong(splitString(coalesce(framework[version],\"\"),\".\")[1]), framework_build=toLong(splitString(coalesce(framework[version],\"\"),\".\")[2])\n  | filter in(framework_type,array(\"DOTNET\",\"ASP_DOTNET\")) and framework_version!=\"\"\n  | fieldsAdd framework_vulnerable=(framework_major==3 and framework_minor==5) or startsWith(framework_version,\"4.6.2\") or startsWith(framework_version,\"4.7.0\") or startsWith(framework_version,\"4.7.1\") or startsWith(framework_version,\"4.7.2\") or (framework_major==4 and framework_minor==8 and framework_build<4813) or framework_version==\"4.8.1\" or startsWith(framework_version,\"4.8.1.\")\n  | summarize detected_framework_versions=collectDistinct(framework_version), framework_metadata_count=count(), version_signals=countIf(framework_vulnerable), by:{runtime_key}], sourceField:runtime_key, lookupField:runtime_key, fields:{detected_framework_versions,framework_metadata_count,version_signals}\n| fieldsAdd framework_metadata_available=coalesce(framework_metadata_count,0)>0, detected_framework_versions=if(coalesce(framework_metadata_count,0)>0,detected_framework_versions,else:array(\"Unknown\")), version_signals=coalesce(version_signals,0)\n| lookup [fetch bizevents\n  | filter event.type==\"nemesiis.http.capture_candidate\"\n  | fieldsAdd activity_trace=toString(trace.id)\n| fieldsAdd raw_path=lower(coalesce(request.path,\"\")), raw_params=lower(coalesce(toString(request.parameters),\"\")), ua=lower(coalesce(request.header.user_agent,\"\"))\n| fieldsAdd raw_uri=if(raw_params==\"\" or contains(raw_path,\"?\"),raw_path,else:concat(raw_path,\"?\",raw_params))\n| fieldsAdd prepared_uri=replaceString(replaceString(replaceString(replaceString(replaceString(raw_uri,\"%u201c\",\"%e2%80%9c\"),\"%u201d\",\"%e2%80%9d\"),\"%uff02\",\"%ef%bc%82\"),\"%u2028\",\"%e2%80%a8\"),\"%u2029\",\"%e2%80%a9\")\n| fieldsAdd decoded_uri_once=coalesce(decodeUrl(prepared_uri),prepared_uri)\n| fieldsAdd decoded_uri_twice=coalesce(decodeUrl(decoded_uri_once),decoded_uri_once)\n| fieldsAdd canonical_uri=replaceString(replaceString(replaceString(decoded_uri_twice,\"\u201c\",\"\\\"\"),\"\u201d\",\"\\\"\"),\"\uff02\",\"\\\"\")\n| fieldsAdd vb_breakout=matchesRegex(canonical_uri,\"(?is).*shared\\\\s+sub\\\\s+new.*\") or contains(canonical_uri,\"#end externalsource\"), legacy_multidot=matchesRegex(canonical_uri,\"(?s).*(\\\\.\\\\.\\\\s+|\\\\.{3,})[\\\\\\\\/].*\"), webadmin_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"aspnet_webadmin\") and (contains(canonical_uri,\"default.aspx\") or contains(canonical_uri,\"default.asp\")), accountpage_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"ram-site-accountpage\") and contains(canonical_uri,\"logon.aspx\"), known_ua=contains(ua,\"nemesiis-cve-2026-142748-poc\") or contains(ua,\"nemesiis-go/1.0\")\n| fieldsAdd normalized_attempt=(vb_breakout and legacy_multidot) or webadmin_variant or accountpage_variant\n| fieldsAdd uri_hit=normalized_attempt\n  | fieldsAdd activity_assessment=if(uri_hit,\"research_uri_match\",else:if(known_ua,\"known_user_agent_pivot\",else:\"capture_candidate_only\"))\n  | filter uri_hit or known_ua\n  | summarize activity_assessments=collectDistinct(activity_assessment), activity_events=count(), by:{activity_trace}], sourceField:trace_key, lookupField:activity_trace, fields:{activity_assessments,activity_events}\n| fieldsAdd activity_fallback=not framework_metadata_available and coalesce(activity_events,0)>0\n| filter version_signals>0 or activity_fallback\n| fieldsAdd VersionStatus=\"Vulnerable\", vulnerability_evidence=if(version_signals>0,\"Smartscape runtime version matches vulnerable list\",else:\"NemesIIS activity fallback \u2014 runtime unknown\")\n| summarize traces=countDistinctExact(trace_key), activity_events=sum(coalesce(activity_events,0)), activity_assessments=collectDistinct(activity_assessments), detected_framework_versions=takeAny(detected_framework_versions), vulnerability_evidence=collectDistinct(vulnerability_evidence), by:{Host,Process,Site,VersionStatus}\n| fieldsAdd activity_assessments=arrayRemoveNulls(arrayFlatten(activity_assessments))\n| fields Process, Host, Site, detected_framework_versions, vulnerability_evidence, activity_assessments, activity_events, traces\n| sort Host asc, Process asc\n| limit 500"
+      },
+      "8": {
+        "davis": {
+          "davisVisualization": {
+            "isAvailable": true
+          },
+          "enabled": false
+        },
+        "querySettings": {
+          "defaultSamplingRatio": 10,
+          "defaultScanLimitGbytes": 500,
+          "enableSampling": false,
+          "maxResultMegaBytes": 1,
+          "maxResultRecords": 1000
+        },
+        "title": "All IIS candidates \u2014 version exposure vs exploitation impact",
+        "type": "data",
+        "visualization": "table",
+        "visualizationSettings": {
+          "autoSelectVisualization": false,
+          "coloring": {
+            "colorRules": [
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-critical-default, #C62239)",
+                "field": "assessment",
+                "metadata": {
+                  "applyTo": "cell",
+                  "fields": [
+                    "assessment"
+                  ]
+                },
+                "value": "Affected \u2014 exploitation proven"
+              },
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-warning-default, #EEA53C)",
+                "field": "assessment",
+                "metadata": {
+                  "applyTo": "cell",
+                  "fields": [
+                    "assessment"
+                  ]
+                },
+                "value": "Potentially vulnerable \u2014 version or patch unverified"
+              },
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-critical-default, #C62239)",
+                "field": "assessment",
+                "metadata": {
+                  "applyTo": "cell",
+                  "fields": [
+                    "assessment"
+                  ]
+                },
+                "value": "Vulnerable \u2014 version exposure"
+              },
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-success-default, #006650)",
+                "field": "assessment",
+                "metadata": {
+                  "applyTo": "cell",
+                  "fields": [
+                    "assessment"
+                  ]
+                },
+                "value": "Not vulnerable \u2014 unaffected runtime"
+              },
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-success-default, #006650)",
+                "field": "assessment",
+                "metadata": {
+                  "applyTo": "cell",
+                  "fields": [
+                    "assessment"
+                  ]
+                },
+                "value": "Vulnerable (resolved) \u2014 RVA remediated"
+              }
+            ]
+          },
+          "table": {
+            "hideColumnsForLargeResults": false
+          }
+        },
+        "query": "fetch logs\n| filter isNotNull(web_server.iis.site_name) and isNotNull(host.name)\n| fields Host=host.name, Site=web_server.iis.site_name, Process=dt.process_group.detected_name, source=\"IIS logs\", seen=timestamp, ClassicSignal=0, CoreSignal=0\n| append [fetch spans | filter process.executable.name==\"w3wp.exe\" and isNotNull(host.name) | fields Host=host.name, Site=splitString(dt.service.name,\":\")[0], Process=dt.process_group.detected_name, source=\"OneAgent spans\", seen=start_time, ClassicSignal=if(contains(coalesce(span.name,\"\"),\"AspNetNotifications\",caseSensitive:false),1,else:0), CoreSignal=if(contains(lower(coalesce(process.runtime.name,\"\")),\"core\") or startsWith(coalesce(process.runtime.version,\"\"),\"5.\") or startsWith(coalesce(process.runtime.version,\"\"),\"6.\") or startsWith(coalesce(process.runtime.version,\"\"),\"7.\") or startsWith(coalesce(process.runtime.version,\"\"),\"8.\") or startsWith(coalesce(process.runtime.version,\"\"),\"9.\"),1,else:0)]\n| append [timeseries iis_requests=avg(dt.runtime.iis.requests), by:{host.name} | fields Host=host.name, Site=\"\", Process=\"\", source=\"IIS metrics\", seen=now(), ClassicSignal=0, CoreSignal=0]\n| filter isNotNull(Host) and Host!=\"\"\n| summarize {sources=collectDistinct(source), sites=collectDistinct(if(source==\"IIS logs\" and Site!=\"\",Site)), processes=collectDistinct(if(Process!=\"\",Process)), classic_signals=sum(ClassicSignal), core_signals=sum(CoreSignal), last_seen=max(seen)}, by:{Host}\n| fieldsAdd sites=arrayRemoveNulls(sites), processes=arrayRemoveNulls(processes)\n| lookup [smartscapeNodes \"HOST\" | fields host_key=name, os_version=os.version, host_ip=ip], sourceField:Host, lookupField:host_key, fields:{os_version,host_ip}\n| fieldsAdd runtime_key=concat(Host,\"|\",if(arraySize(processes)>0,processes[0],else:\"\"))\n| lookup [smartscapeNodes \"PROCESS\"\n  | filter isNotNull(host.name) and isNotNull(dt.process_group.detected_name)\n  | fieldsAdd runtime_key=concat(host.name,\"|\",dt.process_group.detected_name)\n  | expand framework=process.software_technologies.dotnet\n  | fieldsAdd framework_version=coalesce(framework[version],\"\"), framework_type=coalesce(framework[type],\"\"), framework_major=toLong(splitString(coalesce(framework[version],\"\"),\".\")[0]), framework_minor=toLong(splitString(coalesce(framework[version],\"\"),\".\")[1]), framework_build=toLong(splitString(coalesce(framework[version],\"\"),\".\")[2])\n  | filter in(framework_type,array(\"DOTNET\",\"ASP_DOTNET\")) and framework_version!=\"\"\n  | fieldsAdd framework_vulnerable=(framework_major==3 and framework_minor==5) or startsWith(framework_version,\"4.6.2\") or startsWith(framework_version,\"4.7.0\") or startsWith(framework_version,\"4.7.1\") or startsWith(framework_version,\"4.7.2\") or (framework_major==4 and framework_minor==8 and framework_build<4813) or framework_version==\"4.8.1\" or startsWith(framework_version,\"4.8.1.\")\n  | summarize detected_framework_versions=collectDistinct(framework_version), framework_metadata_count=count(), version_signals=countIf(framework_vulnerable), by:{runtime_key}], sourceField:runtime_key, lookupField:runtime_key, fields:{detected_framework_versions,framework_metadata_count,version_signals}\n| fieldsAdd framework_metadata_available=coalesce(framework_metadata_count,0)>0, detected_framework_versions=if(coalesce(framework_metadata_count,0)>0,detected_framework_versions,else:array(\"Unknown\")), version_signals=coalesce(version_signals,0)\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\" and dt.agent.module.type==\"iis\" and isNotNull(host.name)\n  | fieldsAdd activity_trace=toString(trace.id)\n  | filter activity_trace in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n  | fieldsAdd activity_trace=toString(trace.id)\n| fieldsAdd raw_path=lower(coalesce(request.path,\"\")), raw_params=lower(coalesce(toString(request.parameters),\"\")), ua=lower(coalesce(request.header.user_agent,\"\"))\n| fieldsAdd raw_uri=if(raw_params==\"\" or contains(raw_path,\"?\"),raw_path,else:concat(raw_path,\"?\",raw_params))\n| fieldsAdd prepared_uri=replaceString(replaceString(replaceString(replaceString(replaceString(raw_uri,\"%u201c\",\"%e2%80%9c\"),\"%u201d\",\"%e2%80%9d\"),\"%uff02\",\"%ef%bc%82\"),\"%u2028\",\"%e2%80%a8\"),\"%u2029\",\"%e2%80%a9\")\n| fieldsAdd decoded_uri_once=coalesce(decodeUrl(prepared_uri),prepared_uri)\n| fieldsAdd decoded_uri_twice=coalesce(decodeUrl(decoded_uri_once),decoded_uri_once)\n| fieldsAdd canonical_uri=replaceString(replaceString(replaceString(decoded_uri_twice,\"\u201c\",\"\\\"\"),\"\u201d\",\"\\\"\"),\"\uff02\",\"\\\"\")\n| fieldsAdd vb_breakout=matchesRegex(canonical_uri,\"(?is).*shared\\\\s+sub\\\\s+new.*\") or contains(canonical_uri,\"#end externalsource\"), legacy_multidot=matchesRegex(canonical_uri,\"(?s).*(\\\\.\\\\.\\\\s+|\\\\.{3,})[\\\\\\\\/].*\"), webadmin_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"aspnet_webadmin\") and (contains(canonical_uri,\"default.aspx\") or contains(canonical_uri,\"default.asp\")), accountpage_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"ram-site-accountpage\") and contains(canonical_uri,\"logon.aspx\"), known_ua=contains(ua,\"nemesiis-cve-2026-142748-poc\") or contains(ua,\"nemesiis-go/1.0\")\n| fieldsAdd normalized_attempt=(vb_breakout and legacy_multidot) or webadmin_variant or accountpage_variant\n| fieldsAdd uri_hit=normalized_attempt\n    | filter uri_hit or known_ua\n    | fields activity_trace]\n  | summarize activity_susceptibility_traces=countDistinctExact(activity_trace), by:{activity_host=host.name}], sourceField:Host, lookupField:activity_host, fields:{activity_susceptibility_traces}\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\"\n  | fieldsAdd trace_key=toString(trace.id)\n  | filter trace_key in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n    | fieldsAdd trace_key=toString(trace.id)\n    | filter isNotNull(response.header.x_nemesiis) or isNotNull(response.header.x_vul_triggered) or contains(response.body,\"NEMESIIS-RCE\",caseSensitive:false) or contains(response.body,\"NEMESIIS-END\",caseSensitive:false) or contains(response.header.x_marker,\"hackedhacked\",caseSensitive:false) or contains(response.body,\"machineKey\",caseSensitive:false) or contains(response.body,\"validationKey\",caseSensitive:false) or contains(response.body,\"decryptionKey\",caseSensitive:false)\n    | fields trace_key]\n  | summarize confirmed_exploit_traces=countDistinctExact(trace_key), by:{evidence_host=host.name}], sourceField:Host, lookupField:evidence_host, fields:{confirmed_exploit_traces}\n| lookup [fetch security.events, from:now()-30m\n  | filter event.provider==\"Dynatrace\"\n  | filter in(event.type,array(\"VULNERABILITY_STATE_REPORT_EVENT\",\"VULNERABILITY_STATUS_CHANGE_EVENT\",\"VULNERABILITY_TRACKING_LINK_CHANGE_EVENT\")) and event.level==\"ENTITY\"\n  | dedup {vulnerability.display_id,affected_entity.id}, sort:{timestamp desc}\n  | filter in(\"CVE-2026-142748\",vulnerability.references.cve)\n  | expand rva_host=related_entities.host.names\n  | summarize rva_status=takeAny(vulnerability.resolution.status), by:{rva_host}], sourceField:Host, lookupField:rva_host, fields:{rva_status}\n| fieldsAdd activity_susceptibility_traces=coalesce(activity_susceptibility_traces,0), confirmed_exploit_traces=coalesce(confirmed_exploit_traces,0), rva_status=coalesce(rva_status,\"No RVA assessment\")\n| fieldsAdd VersionStatus=if(version_signals>0,\"Vulnerable\",else:if(framework_metadata_available,\"Not vulnerable\",else:if(activity_susceptibility_traces>0,\"Vulnerable\",else:if(rva_status==\"OPEN\",\"Vulnerable\",else:if(rva_status==\"RESOLVED\",\"Vulnerable (resolved)\",else:if(core_signals>0 and classic_signals==0,\"Not vulnerable\",else:\"Potentially vulnerable\")))))), ImpactStatus=if(confirmed_exploit_traces>0,\"Affected\",else:\"No exploitation evidence\")\n| fieldsAdd version_assessment_source=if(version_signals>0,\"Smartscape runtime version\",else:if(framework_metadata_available,\"Smartscape runtime version \u2014 outside vulnerable list\",else:if(activity_susceptibility_traces>0,\"NemesIIS activity fallback \u2014 runtime unknown\",else:if(rva_status!=\"No RVA assessment\",\"Optional RVA enrichment\",else:\"Insufficient runtime metadata\")))), assessment=if(ImpactStatus==\"Affected\",\"Affected \u2014 exploitation proven\",else:if(VersionStatus==\"Vulnerable\",\"Vulnerable \u2014 version exposure\",else:if(VersionStatus==\"Vulnerable (resolved)\",\"Vulnerable (resolved) \u2014 RVA remediated\",else:if(VersionStatus==\"Not vulnerable\",\"Not vulnerable \u2014 unaffected runtime\",else:\"Potentially vulnerable \u2014 version or patch unverified\"))))\n| filter in(Host,array($Host)) and in(sites,array($Site)) and in(processes,array($Process)) and in(assessment,array($Status))\n| fields Host, host_ip, os_version, sites, processes, detected_framework_versions, VersionStatus, version_assessment_source, ImpactStatus, assessment, confirmed_exploit_traces, activity_susceptibility_traces, rva_status, sources, last_seen\n| sort assessment asc, Host asc\n| limit 500"
+      },
+      "9": {
+        "content": "## Exposure and exploitation overview\n\n**VersionStatus** answers whether the installed runtime is susceptible: Vulnerable, Vulnerable (resolved), Potentially vulnerable, or Not vulnerable. **ImpactStatus** independently answers whether exploitation is proven: Affected or No exploitation evidence. IIS metrics provide inventory coverage only and never establish exploitation by themselves.",
+        "markdownSettings": {
+          "backgroundColor": "var(--dt-colors-charts-loglevel-debug-default, #8e5fff)",
+          "horizontalAlignment": "left",
+          "verticalAlignment": "center"
+        },
+        "type": "markdown"
+      },
+      "10": {
+        "davis": {
+          "davisVisualization": {
+            "isAvailable": true
+          },
+          "enabled": false
+        },
+        "querySettings": {
+          "defaultSamplingRatio": 10,
+          "defaultScanLimitGbytes": 500,
+          "enableSampling": false,
+          "maxResultMegaBytes": 1,
+          "maxResultRecords": 1000
+        },
+        "title": "Exposure \u2014 % of IIS servers vulnerable or potentially vulnerable",
+        "type": "data",
+        "visualization": "gauge",
+        "visualizationSettings": {
+          "autoSelectVisualization": false
+        },
+        "query": "fetch logs\n| filter isNotNull(web_server.iis.site_name) and isNotNull(host.name)\n| fields Host=host.name, Site=web_server.iis.site_name, Process=dt.process_group.detected_name, source=\"IIS logs\", seen=timestamp, ClassicSignal=0, CoreSignal=0\n| append [fetch spans | filter process.executable.name==\"w3wp.exe\" and isNotNull(host.name) | fields Host=host.name, Site=splitString(dt.service.name,\":\")[0], Process=dt.process_group.detected_name, source=\"OneAgent spans\", seen=start_time, ClassicSignal=if(contains(coalesce(span.name,\"\"),\"AspNetNotifications\",caseSensitive:false),1,else:0), CoreSignal=if(contains(lower(coalesce(process.runtime.name,\"\")),\"core\") or startsWith(coalesce(process.runtime.version,\"\"),\"5.\") or startsWith(coalesce(process.runtime.version,\"\"),\"6.\") or startsWith(coalesce(process.runtime.version,\"\"),\"7.\") or startsWith(coalesce(process.runtime.version,\"\"),\"8.\") or startsWith(coalesce(process.runtime.version,\"\"),\"9.\"),1,else:0)]\n| append [timeseries iis_requests=avg(dt.runtime.iis.requests), by:{host.name} | fields Host=host.name, Site=\"\", Process=\"\", source=\"IIS metrics\", seen=now(), ClassicSignal=0, CoreSignal=0]\n| filter isNotNull(Host) and Host!=\"\"\n| summarize {sources=collectDistinct(source), sites=collectDistinct(if(source==\"IIS logs\" and Site!=\"\",Site)), processes=collectDistinct(if(Process!=\"\",Process)), classic_signals=sum(ClassicSignal), core_signals=sum(CoreSignal), last_seen=max(seen)}, by:{Host}\n| fieldsAdd sites=arrayRemoveNulls(sites), processes=arrayRemoveNulls(processes)\n| lookup [smartscapeNodes \"HOST\" | fields host_key=name, os_version=os.version, host_ip=ip], sourceField:Host, lookupField:host_key, fields:{os_version,host_ip}\n| fieldsAdd runtime_key=concat(Host,\"|\",if(arraySize(processes)>0,processes[0],else:\"\"))\n| lookup [smartscapeNodes \"PROCESS\"\n  | filter isNotNull(host.name) and isNotNull(dt.process_group.detected_name)\n  | fieldsAdd runtime_key=concat(host.name,\"|\",dt.process_group.detected_name)\n  | expand framework=process.software_technologies.dotnet\n  | fieldsAdd framework_version=coalesce(framework[version],\"\"), framework_type=coalesce(framework[type],\"\"), framework_major=toLong(splitString(coalesce(framework[version],\"\"),\".\")[0]), framework_minor=toLong(splitString(coalesce(framework[version],\"\"),\".\")[1]), framework_build=toLong(splitString(coalesce(framework[version],\"\"),\".\")[2])\n  | filter in(framework_type,array(\"DOTNET\",\"ASP_DOTNET\")) and framework_version!=\"\"\n  | fieldsAdd framework_vulnerable=(framework_major==3 and framework_minor==5) or startsWith(framework_version,\"4.6.2\") or startsWith(framework_version,\"4.7.0\") or startsWith(framework_version,\"4.7.1\") or startsWith(framework_version,\"4.7.2\") or (framework_major==4 and framework_minor==8 and framework_build<4813) or framework_version==\"4.8.1\" or startsWith(framework_version,\"4.8.1.\")\n  | summarize detected_framework_versions=collectDistinct(framework_version), framework_metadata_count=count(), version_signals=countIf(framework_vulnerable), by:{runtime_key}], sourceField:runtime_key, lookupField:runtime_key, fields:{detected_framework_versions,framework_metadata_count,version_signals}\n| fieldsAdd framework_metadata_available=coalesce(framework_metadata_count,0)>0, detected_framework_versions=if(coalesce(framework_metadata_count,0)>0,detected_framework_versions,else:array(\"Unknown\")), version_signals=coalesce(version_signals,0)\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\" and dt.agent.module.type==\"iis\" and isNotNull(host.name)\n  | fieldsAdd activity_trace=toString(trace.id)\n  | filter activity_trace in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n  | fieldsAdd activity_trace=toString(trace.id)\n| fieldsAdd raw_path=lower(coalesce(request.path,\"\")), raw_params=lower(coalesce(toString(request.parameters),\"\")), ua=lower(coalesce(request.header.user_agent,\"\"))\n| fieldsAdd raw_uri=if(raw_params==\"\" or contains(raw_path,\"?\"),raw_path,else:concat(raw_path,\"?\",raw_params))\n| fieldsAdd prepared_uri=replaceString(replaceString(replaceString(replaceString(replaceString(raw_uri,\"%u201c\",\"%e2%80%9c\"),\"%u201d\",\"%e2%80%9d\"),\"%uff02\",\"%ef%bc%82\"),\"%u2028\",\"%e2%80%a8\"),\"%u2029\",\"%e2%80%a9\")\n| fieldsAdd decoded_uri_once=coalesce(decodeUrl(prepared_uri),prepared_uri)\n| fieldsAdd decoded_uri_twice=coalesce(decodeUrl(decoded_uri_once),decoded_uri_once)\n| fieldsAdd canonical_uri=replaceString(replaceString(replaceString(decoded_uri_twice,\"\u201c\",\"\\\"\"),\"\u201d\",\"\\\"\"),\"\uff02\",\"\\\"\")\n| fieldsAdd vb_breakout=matchesRegex(canonical_uri,\"(?is).*shared\\\\s+sub\\\\s+new.*\") or contains(canonical_uri,\"#end externalsource\"), legacy_multidot=matchesRegex(canonical_uri,\"(?s).*(\\\\.\\\\.\\\\s+|\\\\.{3,})[\\\\\\\\/].*\"), webadmin_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"aspnet_webadmin\") and (contains(canonical_uri,\"default.aspx\") or contains(canonical_uri,\"default.asp\")), accountpage_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"ram-site-accountpage\") and contains(canonical_uri,\"logon.aspx\"), known_ua=contains(ua,\"nemesiis-cve-2026-142748-poc\") or contains(ua,\"nemesiis-go/1.0\")\n| fieldsAdd normalized_attempt=(vb_breakout and legacy_multidot) or webadmin_variant or accountpage_variant\n| fieldsAdd uri_hit=normalized_attempt\n    | filter uri_hit or known_ua\n    | fields activity_trace]\n  | summarize activity_susceptibility_traces=countDistinctExact(activity_trace), by:{activity_host=host.name}], sourceField:Host, lookupField:activity_host, fields:{activity_susceptibility_traces}\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\"\n  | fieldsAdd trace_key=toString(trace.id)\n  | filter trace_key in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n    | fieldsAdd trace_key=toString(trace.id)\n    | filter isNotNull(response.header.x_nemesiis) or isNotNull(response.header.x_vul_triggered) or contains(response.body,\"NEMESIIS-RCE\",caseSensitive:false) or contains(response.body,\"NEMESIIS-END\",caseSensitive:false) or contains(response.header.x_marker,\"hackedhacked\",caseSensitive:false) or contains(response.body,\"machineKey\",caseSensitive:false) or contains(response.body,\"validationKey\",caseSensitive:false) or contains(response.body,\"decryptionKey\",caseSensitive:false)\n    | fields trace_key]\n  | summarize confirmed_exploit_traces=countDistinctExact(trace_key), by:{evidence_host=host.name}], sourceField:Host, lookupField:evidence_host, fields:{confirmed_exploit_traces}\n| lookup [fetch security.events, from:now()-30m\n  | filter event.provider==\"Dynatrace\"\n  | filter in(event.type,array(\"VULNERABILITY_STATE_REPORT_EVENT\",\"VULNERABILITY_STATUS_CHANGE_EVENT\",\"VULNERABILITY_TRACKING_LINK_CHANGE_EVENT\")) and event.level==\"ENTITY\"\n  | dedup {vulnerability.display_id,affected_entity.id}, sort:{timestamp desc}\n  | filter in(\"CVE-2026-142748\",vulnerability.references.cve)\n  | expand rva_host=related_entities.host.names\n  | summarize rva_status=takeAny(vulnerability.resolution.status), by:{rva_host}], sourceField:Host, lookupField:rva_host, fields:{rva_status}\n| fieldsAdd activity_susceptibility_traces=coalesce(activity_susceptibility_traces,0), confirmed_exploit_traces=coalesce(confirmed_exploit_traces,0), rva_status=coalesce(rva_status,\"No RVA assessment\")\n| fieldsAdd VersionStatus=if(version_signals>0,\"Vulnerable\",else:if(framework_metadata_available,\"Not vulnerable\",else:if(activity_susceptibility_traces>0,\"Vulnerable\",else:if(rva_status==\"OPEN\",\"Vulnerable\",else:if(rva_status==\"RESOLVED\",\"Vulnerable (resolved)\",else:if(core_signals>0 and classic_signals==0,\"Not vulnerable\",else:\"Potentially vulnerable\")))))), ImpactStatus=if(confirmed_exploit_traces>0,\"Affected\",else:\"No exploitation evidence\")\n| fieldsAdd version_assessment_source=if(version_signals>0,\"Smartscape runtime version\",else:if(framework_metadata_available,\"Smartscape runtime version \u2014 outside vulnerable list\",else:if(activity_susceptibility_traces>0,\"NemesIIS activity fallback \u2014 runtime unknown\",else:if(rva_status!=\"No RVA assessment\",\"Optional RVA enrichment\",else:\"Insufficient runtime metadata\")))), assessment=if(ImpactStatus==\"Affected\",\"Affected \u2014 exploitation proven\",else:if(VersionStatus==\"Vulnerable\",\"Vulnerable \u2014 version exposure\",else:if(VersionStatus==\"Vulnerable (resolved)\",\"Vulnerable (resolved) \u2014 RVA remediated\",else:if(VersionStatus==\"Not vulnerable\",\"Not vulnerable \u2014 unaffected runtime\",else:\"Potentially vulnerable \u2014 version or patch unverified\"))))\n| filter in(Host,array($Host)) and in(sites,array($Site)) and in(processes,array($Process)) and in(assessment,array($Status))\n| summarize total=count(), version_exposed=countIf(in(VersionStatus,array(\"Vulnerable\",\"Potentially vulnerable\")))\n| fieldsAdd exposure_percent=if(total==0,0.0,else:100.0*version_exposed/total)\n| fields exposure_percent"
+      },
+      "11": {
+        "davis": {
+          "davisVisualization": {
+            "isAvailable": true
+          },
+          "enabled": false
+        },
+        "querySettings": {
+          "defaultSamplingRatio": 10,
+          "defaultScanLimitGbytes": 500,
+          "enableSampling": false,
+          "maxResultMegaBytes": 1,
+          "maxResultRecords": 1000
+        },
+        "title": "IIS servers by version exposure status",
+        "type": "data",
+        "visualization": "donutChart",
+        "visualizationSettings": {
+          "autoSelectVisualization": false,
+          "coloring": {
+            "colorRules": [
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-critical-default, #C62239)",
+                "field": "VersionStatus",
+                "value": "Vulnerable"
+              },
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-warning-default, #EEA53C)",
+                "field": "VersionStatus",
+                "value": "Potentially vulnerable"
+              },
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-success-default, #006650)",
+                "field": "VersionStatus",
+                "value": "Not vulnerable"
+              },
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-success-default, #006650)",
+                "field": "VersionStatus",
+                "value": "Vulnerable (resolved)"
+              }
+            ]
+          }
+        },
+        "query": "fetch logs\n| filter isNotNull(web_server.iis.site_name) and isNotNull(host.name)\n| fields Host=host.name, Site=web_server.iis.site_name, Process=dt.process_group.detected_name, source=\"IIS logs\", seen=timestamp, ClassicSignal=0, CoreSignal=0\n| append [fetch spans | filter process.executable.name==\"w3wp.exe\" and isNotNull(host.name) | fields Host=host.name, Site=splitString(dt.service.name,\":\")[0], Process=dt.process_group.detected_name, source=\"OneAgent spans\", seen=start_time, ClassicSignal=if(contains(coalesce(span.name,\"\"),\"AspNetNotifications\",caseSensitive:false),1,else:0), CoreSignal=if(contains(lower(coalesce(process.runtime.name,\"\")),\"core\") or startsWith(coalesce(process.runtime.version,\"\"),\"5.\") or startsWith(coalesce(process.runtime.version,\"\"),\"6.\") or startsWith(coalesce(process.runtime.version,\"\"),\"7.\") or startsWith(coalesce(process.runtime.version,\"\"),\"8.\") or startsWith(coalesce(process.runtime.version,\"\"),\"9.\"),1,else:0)]\n| append [timeseries iis_requests=avg(dt.runtime.iis.requests), by:{host.name} | fields Host=host.name, Site=\"\", Process=\"\", source=\"IIS metrics\", seen=now(), ClassicSignal=0, CoreSignal=0]\n| filter isNotNull(Host) and Host!=\"\"\n| summarize {sources=collectDistinct(source), sites=collectDistinct(if(source==\"IIS logs\" and Site!=\"\",Site)), processes=collectDistinct(if(Process!=\"\",Process)), classic_signals=sum(ClassicSignal), core_signals=sum(CoreSignal), last_seen=max(seen)}, by:{Host}\n| fieldsAdd sites=arrayRemoveNulls(sites), processes=arrayRemoveNulls(processes)\n| lookup [smartscapeNodes \"HOST\" | fields host_key=name, os_version=os.version, host_ip=ip], sourceField:Host, lookupField:host_key, fields:{os_version,host_ip}\n| fieldsAdd runtime_key=concat(Host,\"|\",if(arraySize(processes)>0,processes[0],else:\"\"))\n| lookup [smartscapeNodes \"PROCESS\"\n  | filter isNotNull(host.name) and isNotNull(dt.process_group.detected_name)\n  | fieldsAdd runtime_key=concat(host.name,\"|\",dt.process_group.detected_name)\n  | expand framework=process.software_technologies.dotnet\n  | fieldsAdd framework_version=coalesce(framework[version],\"\"), framework_type=coalesce(framework[type],\"\"), framework_major=toLong(splitString(coalesce(framework[version],\"\"),\".\")[0]), framework_minor=toLong(splitString(coalesce(framework[version],\"\"),\".\")[1]), framework_build=toLong(splitString(coalesce(framework[version],\"\"),\".\")[2])\n  | filter in(framework_type,array(\"DOTNET\",\"ASP_DOTNET\")) and framework_version!=\"\"\n  | fieldsAdd framework_vulnerable=(framework_major==3 and framework_minor==5) or startsWith(framework_version,\"4.6.2\") or startsWith(framework_version,\"4.7.0\") or startsWith(framework_version,\"4.7.1\") or startsWith(framework_version,\"4.7.2\") or (framework_major==4 and framework_minor==8 and framework_build<4813) or framework_version==\"4.8.1\" or startsWith(framework_version,\"4.8.1.\")\n  | summarize detected_framework_versions=collectDistinct(framework_version), framework_metadata_count=count(), version_signals=countIf(framework_vulnerable), by:{runtime_key}], sourceField:runtime_key, lookupField:runtime_key, fields:{detected_framework_versions,framework_metadata_count,version_signals}\n| fieldsAdd framework_metadata_available=coalesce(framework_metadata_count,0)>0, detected_framework_versions=if(coalesce(framework_metadata_count,0)>0,detected_framework_versions,else:array(\"Unknown\")), version_signals=coalesce(version_signals,0)\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\" and dt.agent.module.type==\"iis\" and isNotNull(host.name)\n  | fieldsAdd activity_trace=toString(trace.id)\n  | filter activity_trace in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n  | fieldsAdd activity_trace=toString(trace.id)\n| fieldsAdd raw_path=lower(coalesce(request.path,\"\")), raw_params=lower(coalesce(toString(request.parameters),\"\")), ua=lower(coalesce(request.header.user_agent,\"\"))\n| fieldsAdd raw_uri=if(raw_params==\"\" or contains(raw_path,\"?\"),raw_path,else:concat(raw_path,\"?\",raw_params))\n| fieldsAdd prepared_uri=replaceString(replaceString(replaceString(replaceString(replaceString(raw_uri,\"%u201c\",\"%e2%80%9c\"),\"%u201d\",\"%e2%80%9d\"),\"%uff02\",\"%ef%bc%82\"),\"%u2028\",\"%e2%80%a8\"),\"%u2029\",\"%e2%80%a9\")\n| fieldsAdd decoded_uri_once=coalesce(decodeUrl(prepared_uri),prepared_uri)\n| fieldsAdd decoded_uri_twice=coalesce(decodeUrl(decoded_uri_once),decoded_uri_once)\n| fieldsAdd canonical_uri=replaceString(replaceString(replaceString(decoded_uri_twice,\"\u201c\",\"\\\"\"),\"\u201d\",\"\\\"\"),\"\uff02\",\"\\\"\")\n| fieldsAdd vb_breakout=matchesRegex(canonical_uri,\"(?is).*shared\\\\s+sub\\\\s+new.*\") or contains(canonical_uri,\"#end externalsource\"), legacy_multidot=matchesRegex(canonical_uri,\"(?s).*(\\\\.\\\\.\\\\s+|\\\\.{3,})[\\\\\\\\/].*\"), webadmin_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"aspnet_webadmin\") and (contains(canonical_uri,\"default.aspx\") or contains(canonical_uri,\"default.asp\")), accountpage_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"ram-site-accountpage\") and contains(canonical_uri,\"logon.aspx\"), known_ua=contains(ua,\"nemesiis-cve-2026-142748-poc\") or contains(ua,\"nemesiis-go/1.0\")\n| fieldsAdd normalized_attempt=(vb_breakout and legacy_multidot) or webadmin_variant or accountpage_variant\n| fieldsAdd uri_hit=normalized_attempt\n    | filter uri_hit or known_ua\n    | fields activity_trace]\n  | summarize activity_susceptibility_traces=countDistinctExact(activity_trace), by:{activity_host=host.name}], sourceField:Host, lookupField:activity_host, fields:{activity_susceptibility_traces}\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\"\n  | fieldsAdd trace_key=toString(trace.id)\n  | filter trace_key in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n    | fieldsAdd trace_key=toString(trace.id)\n    | filter isNotNull(response.header.x_nemesiis) or isNotNull(response.header.x_vul_triggered) or contains(response.body,\"NEMESIIS-RCE\",caseSensitive:false) or contains(response.body,\"NEMESIIS-END\",caseSensitive:false) or contains(response.header.x_marker,\"hackedhacked\",caseSensitive:false) or contains(response.body,\"machineKey\",caseSensitive:false) or contains(response.body,\"validationKey\",caseSensitive:false) or contains(response.body,\"decryptionKey\",caseSensitive:false)\n    | fields trace_key]\n  | summarize confirmed_exploit_traces=countDistinctExact(trace_key), by:{evidence_host=host.name}], sourceField:Host, lookupField:evidence_host, fields:{confirmed_exploit_traces}\n| lookup [fetch security.events, from:now()-30m\n  | filter event.provider==\"Dynatrace\"\n  | filter in(event.type,array(\"VULNERABILITY_STATE_REPORT_EVENT\",\"VULNERABILITY_STATUS_CHANGE_EVENT\",\"VULNERABILITY_TRACKING_LINK_CHANGE_EVENT\")) and event.level==\"ENTITY\"\n  | dedup {vulnerability.display_id,affected_entity.id}, sort:{timestamp desc}\n  | filter in(\"CVE-2026-142748\",vulnerability.references.cve)\n  | expand rva_host=related_entities.host.names\n  | summarize rva_status=takeAny(vulnerability.resolution.status), by:{rva_host}], sourceField:Host, lookupField:rva_host, fields:{rva_status}\n| fieldsAdd activity_susceptibility_traces=coalesce(activity_susceptibility_traces,0), confirmed_exploit_traces=coalesce(confirmed_exploit_traces,0), rva_status=coalesce(rva_status,\"No RVA assessment\")\n| fieldsAdd VersionStatus=if(version_signals>0,\"Vulnerable\",else:if(framework_metadata_available,\"Not vulnerable\",else:if(activity_susceptibility_traces>0,\"Vulnerable\",else:if(rva_status==\"OPEN\",\"Vulnerable\",else:if(rva_status==\"RESOLVED\",\"Vulnerable (resolved)\",else:if(core_signals>0 and classic_signals==0,\"Not vulnerable\",else:\"Potentially vulnerable\")))))), ImpactStatus=if(confirmed_exploit_traces>0,\"Affected\",else:\"No exploitation evidence\")\n| fieldsAdd version_assessment_source=if(version_signals>0,\"Smartscape runtime version\",else:if(framework_metadata_available,\"Smartscape runtime version \u2014 outside vulnerable list\",else:if(activity_susceptibility_traces>0,\"NemesIIS activity fallback \u2014 runtime unknown\",else:if(rva_status!=\"No RVA assessment\",\"Optional RVA enrichment\",else:\"Insufficient runtime metadata\")))), assessment=if(ImpactStatus==\"Affected\",\"Affected \u2014 exploitation proven\",else:if(VersionStatus==\"Vulnerable\",\"Vulnerable \u2014 version exposure\",else:if(VersionStatus==\"Vulnerable (resolved)\",\"Vulnerable (resolved) \u2014 RVA remediated\",else:if(VersionStatus==\"Not vulnerable\",\"Not vulnerable \u2014 unaffected runtime\",else:\"Potentially vulnerable \u2014 version or patch unverified\"))))\n| filter in(Host,array($Host)) and in(sites,array($Site)) and in(processes,array($Process)) and in(assessment,array($Status))\n| summarize servers=count(), by:{VersionStatus}\n| fields VersionStatus, servers"
+      },
+      "12": {
+        "davis": {
+          "davisVisualization": {
+            "isAvailable": true
+          },
+          "enabled": false
+        },
+        "querySettings": {
+          "defaultSamplingRatio": 10,
+          "defaultScanLimitGbytes": 500,
+          "enableSampling": false,
+          "maxResultMegaBytes": 1,
+          "maxResultRecords": 1000
+        },
+        "title": "Host assessment grid \u2014 version exposure vs exploitation proof",
+        "type": "data",
+        "visualization": "honeycomb",
+        "visualizationSettings": {
+          "autoSelectVisualization": false,
+          "coloring": {
+            "colorRules": [
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "#c62239",
+                "field": "assessment",
+                "value": "Affected \u2014 exploitation proven"
+              },
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-critical-default, #C62239)",
+                "field": "assessment",
+                "value": "Vulnerable \u2014 version exposure"
+              },
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-warning-default, #EEA53C)",
+                "field": "assessment",
+                "value": "Potentially vulnerable \u2014 version or patch unverified"
+              },
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "#006650",
+                "field": "assessment",
+                "value": "Vulnerable (resolved) \u2014 RVA remediated"
+              },
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "#006650",
+                "field": "assessment",
+                "value": "Not vulnerable \u2014 unaffected runtime"
+              }
+            ]
+          },
+          "honeycomb": {
+            "dataMappings": {
+              "value": "assessment_rank"
+            },
+            "displayedFields": [
+              "Host",
+              "assessment",
+              "VersionStatus",
+              "ImpactStatus"
+            ]
+          }
+        },
+        "query": "fetch logs\n| filter isNotNull(web_server.iis.site_name) and isNotNull(host.name)\n| fields Host=host.name, Site=web_server.iis.site_name, Process=dt.process_group.detected_name, source=\"IIS logs\", seen=timestamp, ClassicSignal=0, CoreSignal=0\n| append [fetch spans | filter process.executable.name==\"w3wp.exe\" and isNotNull(host.name) | fields Host=host.name, Site=splitString(dt.service.name,\":\")[0], Process=dt.process_group.detected_name, source=\"OneAgent spans\", seen=start_time, ClassicSignal=if(contains(coalesce(span.name,\"\"),\"AspNetNotifications\",caseSensitive:false),1,else:0), CoreSignal=if(contains(lower(coalesce(process.runtime.name,\"\")),\"core\") or startsWith(coalesce(process.runtime.version,\"\"),\"5.\") or startsWith(coalesce(process.runtime.version,\"\"),\"6.\") or startsWith(coalesce(process.runtime.version,\"\"),\"7.\") or startsWith(coalesce(process.runtime.version,\"\"),\"8.\") or startsWith(coalesce(process.runtime.version,\"\"),\"9.\"),1,else:0)]\n| append [timeseries iis_requests=avg(dt.runtime.iis.requests), by:{host.name} | fields Host=host.name, Site=\"\", Process=\"\", source=\"IIS metrics\", seen=now(), ClassicSignal=0, CoreSignal=0]\n| filter isNotNull(Host) and Host!=\"\"\n| summarize {sources=collectDistinct(source), sites=collectDistinct(if(source==\"IIS logs\" and Site!=\"\",Site)), processes=collectDistinct(if(Process!=\"\",Process)), classic_signals=sum(ClassicSignal), core_signals=sum(CoreSignal), last_seen=max(seen)}, by:{Host}\n| fieldsAdd sites=arrayRemoveNulls(sites), processes=arrayRemoveNulls(processes)\n| lookup [smartscapeNodes \"HOST\" | fields host_key=name, os_version=os.version, host_ip=ip], sourceField:Host, lookupField:host_key, fields:{os_version,host_ip}\n| fieldsAdd runtime_key=concat(Host,\"|\",if(arraySize(processes)>0,processes[0],else:\"\"))\n| lookup [smartscapeNodes \"PROCESS\"\n  | filter isNotNull(host.name) and isNotNull(dt.process_group.detected_name)\n  | fieldsAdd runtime_key=concat(host.name,\"|\",dt.process_group.detected_name)\n  | expand framework=process.software_technologies.dotnet\n  | fieldsAdd framework_version=coalesce(framework[version],\"\"), framework_type=coalesce(framework[type],\"\"), framework_major=toLong(splitString(coalesce(framework[version],\"\"),\".\")[0]), framework_minor=toLong(splitString(coalesce(framework[version],\"\"),\".\")[1]), framework_build=toLong(splitString(coalesce(framework[version],\"\"),\".\")[2])\n  | filter in(framework_type,array(\"DOTNET\",\"ASP_DOTNET\")) and framework_version!=\"\"\n  | fieldsAdd framework_vulnerable=(framework_major==3 and framework_minor==5) or startsWith(framework_version,\"4.6.2\") or startsWith(framework_version,\"4.7.0\") or startsWith(framework_version,\"4.7.1\") or startsWith(framework_version,\"4.7.2\") or (framework_major==4 and framework_minor==8 and framework_build<4813) or framework_version==\"4.8.1\" or startsWith(framework_version,\"4.8.1.\")\n  | summarize detected_framework_versions=collectDistinct(framework_version), framework_metadata_count=count(), version_signals=countIf(framework_vulnerable), by:{runtime_key}], sourceField:runtime_key, lookupField:runtime_key, fields:{detected_framework_versions,framework_metadata_count,version_signals}\n| fieldsAdd framework_metadata_available=coalesce(framework_metadata_count,0)>0, detected_framework_versions=if(coalesce(framework_metadata_count,0)>0,detected_framework_versions,else:array(\"Unknown\")), version_signals=coalesce(version_signals,0)\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\" and dt.agent.module.type==\"iis\" and isNotNull(host.name)\n  | fieldsAdd activity_trace=toString(trace.id)\n  | filter activity_trace in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n  | fieldsAdd activity_trace=toString(trace.id)\n| fieldsAdd raw_path=lower(coalesce(request.path,\"\")), raw_params=lower(coalesce(toString(request.parameters),\"\")), ua=lower(coalesce(request.header.user_agent,\"\"))\n| fieldsAdd raw_uri=if(raw_params==\"\" or contains(raw_path,\"?\"),raw_path,else:concat(raw_path,\"?\",raw_params))\n| fieldsAdd prepared_uri=replaceString(replaceString(replaceString(replaceString(replaceString(raw_uri,\"%u201c\",\"%e2%80%9c\"),\"%u201d\",\"%e2%80%9d\"),\"%uff02\",\"%ef%bc%82\"),\"%u2028\",\"%e2%80%a8\"),\"%u2029\",\"%e2%80%a9\")\n| fieldsAdd decoded_uri_once=coalesce(decodeUrl(prepared_uri),prepared_uri)\n| fieldsAdd decoded_uri_twice=coalesce(decodeUrl(decoded_uri_once),decoded_uri_once)\n| fieldsAdd canonical_uri=replaceString(replaceString(replaceString(decoded_uri_twice,\"\u201c\",\"\\\"\"),\"\u201d\",\"\\\"\"),\"\uff02\",\"\\\"\")\n| fieldsAdd vb_breakout=matchesRegex(canonical_uri,\"(?is).*shared\\\\s+sub\\\\s+new.*\") or contains(canonical_uri,\"#end externalsource\"), legacy_multidot=matchesRegex(canonical_uri,\"(?s).*(\\\\.\\\\.\\\\s+|\\\\.{3,})[\\\\\\\\/].*\"), webadmin_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"aspnet_webadmin\") and (contains(canonical_uri,\"default.aspx\") or contains(canonical_uri,\"default.asp\")), accountpage_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"ram-site-accountpage\") and contains(canonical_uri,\"logon.aspx\"), known_ua=contains(ua,\"nemesiis-cve-2026-142748-poc\") or contains(ua,\"nemesiis-go/1.0\")\n| fieldsAdd normalized_attempt=(vb_breakout and legacy_multidot) or webadmin_variant or accountpage_variant\n| fieldsAdd uri_hit=normalized_attempt\n    | filter uri_hit or known_ua\n    | fields activity_trace]\n  | summarize activity_susceptibility_traces=countDistinctExact(activity_trace), by:{activity_host=host.name}], sourceField:Host, lookupField:activity_host, fields:{activity_susceptibility_traces}\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\"\n  | fieldsAdd trace_key=toString(trace.id)\n  | filter trace_key in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n    | fieldsAdd trace_key=toString(trace.id)\n    | filter isNotNull(response.header.x_nemesiis) or isNotNull(response.header.x_vul_triggered) or contains(response.body,\"NEMESIIS-RCE\",caseSensitive:false) or contains(response.body,\"NEMESIIS-END\",caseSensitive:false) or contains(response.header.x_marker,\"hackedhacked\",caseSensitive:false) or contains(response.body,\"machineKey\",caseSensitive:false) or contains(response.body,\"validationKey\",caseSensitive:false) or contains(response.body,\"decryptionKey\",caseSensitive:false)\n    | fields trace_key]\n  | summarize confirmed_exploit_traces=countDistinctExact(trace_key), by:{evidence_host=host.name}], sourceField:Host, lookupField:evidence_host, fields:{confirmed_exploit_traces}\n| lookup [fetch security.events, from:now()-30m\n  | filter event.provider==\"Dynatrace\"\n  | filter in(event.type,array(\"VULNERABILITY_STATE_REPORT_EVENT\",\"VULNERABILITY_STATUS_CHANGE_EVENT\",\"VULNERABILITY_TRACKING_LINK_CHANGE_EVENT\")) and event.level==\"ENTITY\"\n  | dedup {vulnerability.display_id,affected_entity.id}, sort:{timestamp desc}\n  | filter in(\"CVE-2026-142748\",vulnerability.references.cve)\n  | expand rva_host=related_entities.host.names\n  | summarize rva_status=takeAny(vulnerability.resolution.status), by:{rva_host}], sourceField:Host, lookupField:rva_host, fields:{rva_status}\n| fieldsAdd activity_susceptibility_traces=coalesce(activity_susceptibility_traces,0), confirmed_exploit_traces=coalesce(confirmed_exploit_traces,0), rva_status=coalesce(rva_status,\"No RVA assessment\")\n| fieldsAdd VersionStatus=if(version_signals>0,\"Vulnerable\",else:if(framework_metadata_available,\"Not vulnerable\",else:if(activity_susceptibility_traces>0,\"Vulnerable\",else:if(rva_status==\"OPEN\",\"Vulnerable\",else:if(rva_status==\"RESOLVED\",\"Vulnerable (resolved)\",else:if(core_signals>0 and classic_signals==0,\"Not vulnerable\",else:\"Potentially vulnerable\")))))), ImpactStatus=if(confirmed_exploit_traces>0,\"Affected\",else:\"No exploitation evidence\")\n| fieldsAdd version_assessment_source=if(version_signals>0,\"Smartscape runtime version\",else:if(framework_metadata_available,\"Smartscape runtime version \u2014 outside vulnerable list\",else:if(activity_susceptibility_traces>0,\"NemesIIS activity fallback \u2014 runtime unknown\",else:if(rva_status!=\"No RVA assessment\",\"Optional RVA enrichment\",else:\"Insufficient runtime metadata\")))), assessment=if(ImpactStatus==\"Affected\",\"Affected \u2014 exploitation proven\",else:if(VersionStatus==\"Vulnerable\",\"Vulnerable \u2014 version exposure\",else:if(VersionStatus==\"Vulnerable (resolved)\",\"Vulnerable (resolved) \u2014 RVA remediated\",else:if(VersionStatus==\"Not vulnerable\",\"Not vulnerable \u2014 unaffected runtime\",else:\"Potentially vulnerable \u2014 version or patch unverified\"))))\n| filter in(Host,array($Host)) and in(sites,array($Site)) and in(processes,array($Process)) and in(assessment,array($Status))\n| fieldsAdd assessment_rank=if(ImpactStatus==\"Affected\",4,else:if(VersionStatus==\"Vulnerable\",3,else:if(VersionStatus==\"Potentially vulnerable\",2,else:if(VersionStatus==\"Vulnerable (resolved)\",1,else:0))))\n| fields Host, assessment, VersionStatus, ImpactStatus, assessment_rank"
+      },
+      "13": {
+        "davis": {
+          "davisVisualization": {
+            "isAvailable": true
+          },
+          "enabled": false
+        },
+        "querySettings": {
+          "defaultSamplingRatio": 10,
+          "defaultScanLimitGbytes": 500,
+          "enableSampling": false,
+          "maxResultMegaBytes": 1,
+          "maxResultRecords": 1000
+        },
+        "title": "Vulnerability age \u2014 version exposure since disclosure (8 Dec 2026)",
+        "type": "data",
+        "visualization": "singleValue",
+        "visualizationSettings": {
+          "autoSelectVisualization": false,
+          "coloring": {
+            "colorRules": [
+              {
+                "color": "var(--dt-colors-charts-apdex-unacceptable-default, #d40036)",
+                "colorMode": "single-color",
+                "comparator": "\u2265",
+                "field": "vulnerability_age_days",
+                "value": 1
+              }
+            ]
+          },
+          "singleValue": {
+            "colorThresholdTarget": "background",
+            "label": "Vulnerability age \u2014 version exposure since disclosure (8 Dec 2026)",
+            "prefixIcon": "ActionIcon",
+            "recordField": "vulnerability_age_days",
+            "recordLabel": "Vulnerability age \u2014 version exposure since disclosure (8 Dec 2026)",
+            "sparklineSettings": {
+              "isVisible": false
+            },
+            "trend": {
+              "isVisible": false
+            }
+          }
+        },
+        "query": "data record(discovered_at=timestamp(2026,12,8,0,0,0,timezone:\"UTC\"))\n| fieldsAdd vulnerability_age_days=toLong((now()-discovered_at)/1d)\n| fields vulnerability_age_days"
+      },
+      "14": {
+        "davis": {
+          "davisVisualization": {
+            "isAvailable": true
+          },
+          "enabled": false
+        },
+        "querySettings": {
+          "defaultSamplingRatio": 10,
+          "defaultScanLimitGbytes": 500,
+          "enableSampling": false,
+          "maxResultMegaBytes": 1,
+          "maxResultRecords": 1000
+        },
+        "title": "Imminent SLA breach \u2014 vulnerable IIS hosts (version exposure)",
+        "type": "data",
+        "visualization": "table",
+        "visualizationSettings": {
+          "autoSelectVisualization": false,
+          "coloring": {
+            "colorRules": [
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-critical-default, #C62239)",
+                "field": "days_remaining",
+                "metadata": {
+                  "applyTo": "cell",
+                  "fields": [
+                    "days_remaining"
+                  ]
+                },
+                "value": 0
+              },
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-warning-default, #EEA53C)",
+                "field": "days_remaining",
+                "metadata": {
+                  "applyTo": "cell",
+                  "fields": [
+                    "days_remaining"
+                  ]
+                },
+                "value": 7
+              },
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-critical-default, #C62239)",
+                "field": "VersionStatus",
+                "metadata": {
+                  "applyTo": "cell",
+                  "fields": [
+                    "VersionStatus"
+                  ]
+                },
+                "value": "Vulnerable"
+              }
+            ]
+          },
+          "table": {
+            "hideColumnsForLargeResults": false
+          }
+        },
+        "query": "fetch logs\n| filter isNotNull(web_server.iis.site_name) and isNotNull(host.name)\n| fields Host=host.name, Site=web_server.iis.site_name, Process=dt.process_group.detected_name, source=\"IIS logs\", seen=timestamp, ClassicSignal=0, CoreSignal=0\n| append [fetch spans | filter process.executable.name==\"w3wp.exe\" and isNotNull(host.name) | fields Host=host.name, Site=splitString(dt.service.name,\":\")[0], Process=dt.process_group.detected_name, source=\"OneAgent spans\", seen=start_time, ClassicSignal=if(contains(coalesce(span.name,\"\"),\"AspNetNotifications\",caseSensitive:false),1,else:0), CoreSignal=if(contains(lower(coalesce(process.runtime.name,\"\")),\"core\") or startsWith(coalesce(process.runtime.version,\"\"),\"5.\") or startsWith(coalesce(process.runtime.version,\"\"),\"6.\") or startsWith(coalesce(process.runtime.version,\"\"),\"7.\") or startsWith(coalesce(process.runtime.version,\"\"),\"8.\") or startsWith(coalesce(process.runtime.version,\"\"),\"9.\"),1,else:0)]\n| append [timeseries iis_requests=avg(dt.runtime.iis.requests), by:{host.name} | fields Host=host.name, Site=\"\", Process=\"\", source=\"IIS metrics\", seen=now(), ClassicSignal=0, CoreSignal=0]\n| filter isNotNull(Host) and Host!=\"\"\n| summarize {sources=collectDistinct(source), sites=collectDistinct(if(source==\"IIS logs\" and Site!=\"\",Site)), processes=collectDistinct(if(Process!=\"\",Process)), classic_signals=sum(ClassicSignal), core_signals=sum(CoreSignal), last_seen=max(seen)}, by:{Host}\n| fieldsAdd sites=arrayRemoveNulls(sites), processes=arrayRemoveNulls(processes)\n| lookup [smartscapeNodes \"HOST\" | fields host_key=name, os_version=os.version, host_ip=ip], sourceField:Host, lookupField:host_key, fields:{os_version,host_ip}\n| fieldsAdd runtime_key=concat(Host,\"|\",if(arraySize(processes)>0,processes[0],else:\"\"))\n| lookup [smartscapeNodes \"PROCESS\"\n  | filter isNotNull(host.name) and isNotNull(dt.process_group.detected_name)\n  | fieldsAdd runtime_key=concat(host.name,\"|\",dt.process_group.detected_name)\n  | expand framework=process.software_technologies.dotnet\n  | fieldsAdd framework_version=coalesce(framework[version],\"\"), framework_type=coalesce(framework[type],\"\"), framework_major=toLong(splitString(coalesce(framework[version],\"\"),\".\")[0]), framework_minor=toLong(splitString(coalesce(framework[version],\"\"),\".\")[1]), framework_build=toLong(splitString(coalesce(framework[version],\"\"),\".\")[2])\n  | filter in(framework_type,array(\"DOTNET\",\"ASP_DOTNET\")) and framework_version!=\"\"\n  | fieldsAdd framework_vulnerable=(framework_major==3 and framework_minor==5) or startsWith(framework_version,\"4.6.2\") or startsWith(framework_version,\"4.7.0\") or startsWith(framework_version,\"4.7.1\") or startsWith(framework_version,\"4.7.2\") or (framework_major==4 and framework_minor==8 and framework_build<4813) or framework_version==\"4.8.1\" or startsWith(framework_version,\"4.8.1.\")\n  | summarize detected_framework_versions=collectDistinct(framework_version), framework_metadata_count=count(), version_signals=countIf(framework_vulnerable), by:{runtime_key}], sourceField:runtime_key, lookupField:runtime_key, fields:{detected_framework_versions,framework_metadata_count,version_signals}\n| fieldsAdd framework_metadata_available=coalesce(framework_metadata_count,0)>0, detected_framework_versions=if(coalesce(framework_metadata_count,0)>0,detected_framework_versions,else:array(\"Unknown\")), version_signals=coalesce(version_signals,0)\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\" and dt.agent.module.type==\"iis\" and isNotNull(host.name)\n  | fieldsAdd activity_trace=toString(trace.id)\n  | filter activity_trace in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n  | fieldsAdd activity_trace=toString(trace.id)\n| fieldsAdd raw_path=lower(coalesce(request.path,\"\")), raw_params=lower(coalesce(toString(request.parameters),\"\")), ua=lower(coalesce(request.header.user_agent,\"\"))\n| fieldsAdd raw_uri=if(raw_params==\"\" or contains(raw_path,\"?\"),raw_path,else:concat(raw_path,\"?\",raw_params))\n| fieldsAdd prepared_uri=replaceString(replaceString(replaceString(replaceString(replaceString(raw_uri,\"%u201c\",\"%e2%80%9c\"),\"%u201d\",\"%e2%80%9d\"),\"%uff02\",\"%ef%bc%82\"),\"%u2028\",\"%e2%80%a8\"),\"%u2029\",\"%e2%80%a9\")\n| fieldsAdd decoded_uri_once=coalesce(decodeUrl(prepared_uri),prepared_uri)\n| fieldsAdd decoded_uri_twice=coalesce(decodeUrl(decoded_uri_once),decoded_uri_once)\n| fieldsAdd canonical_uri=replaceString(replaceString(replaceString(decoded_uri_twice,\"\u201c\",\"\\\"\"),\"\u201d\",\"\\\"\"),\"\uff02\",\"\\\"\")\n| fieldsAdd vb_breakout=matchesRegex(canonical_uri,\"(?is).*shared\\\\s+sub\\\\s+new.*\") or contains(canonical_uri,\"#end externalsource\"), legacy_multidot=matchesRegex(canonical_uri,\"(?s).*(\\\\.\\\\.\\\\s+|\\\\.{3,})[\\\\\\\\/].*\"), webadmin_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"aspnet_webadmin\") and (contains(canonical_uri,\"default.aspx\") or contains(canonical_uri,\"default.asp\")), accountpage_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"ram-site-accountpage\") and contains(canonical_uri,\"logon.aspx\"), known_ua=contains(ua,\"nemesiis-cve-2026-142748-poc\") or contains(ua,\"nemesiis-go/1.0\")\n| fieldsAdd normalized_attempt=(vb_breakout and legacy_multidot) or webadmin_variant or accountpage_variant\n| fieldsAdd uri_hit=normalized_attempt\n    | filter uri_hit or known_ua\n    | fields activity_trace]\n  | summarize activity_susceptibility_traces=countDistinctExact(activity_trace), by:{activity_host=host.name}], sourceField:Host, lookupField:activity_host, fields:{activity_susceptibility_traces}\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\"\n  | fieldsAdd trace_key=toString(trace.id)\n  | filter trace_key in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n    | fieldsAdd trace_key=toString(trace.id)\n    | filter isNotNull(response.header.x_nemesiis) or isNotNull(response.header.x_vul_triggered) or contains(response.body,\"NEMESIIS-RCE\",caseSensitive:false) or contains(response.body,\"NEMESIIS-END\",caseSensitive:false) or contains(response.header.x_marker,\"hackedhacked\",caseSensitive:false) or contains(response.body,\"machineKey\",caseSensitive:false) or contains(response.body,\"validationKey\",caseSensitive:false) or contains(response.body,\"decryptionKey\",caseSensitive:false)\n    | fields trace_key]\n  | summarize confirmed_exploit_traces=countDistinctExact(trace_key), by:{evidence_host=host.name}], sourceField:Host, lookupField:evidence_host, fields:{confirmed_exploit_traces}\n| lookup [fetch security.events, from:now()-30m\n  | filter event.provider==\"Dynatrace\"\n  | filter in(event.type,array(\"VULNERABILITY_STATE_REPORT_EVENT\",\"VULNERABILITY_STATUS_CHANGE_EVENT\",\"VULNERABILITY_TRACKING_LINK_CHANGE_EVENT\")) and event.level==\"ENTITY\"\n  | dedup {vulnerability.display_id,affected_entity.id}, sort:{timestamp desc}\n  | filter in(\"CVE-2026-142748\",vulnerability.references.cve)\n  | expand rva_host=related_entities.host.names\n  | summarize rva_status=takeAny(vulnerability.resolution.status), by:{rva_host}], sourceField:Host, lookupField:rva_host, fields:{rva_status}\n| fieldsAdd activity_susceptibility_traces=coalesce(activity_susceptibility_traces,0), confirmed_exploit_traces=coalesce(confirmed_exploit_traces,0), rva_status=coalesce(rva_status,\"No RVA assessment\")\n| fieldsAdd VersionStatus=if(version_signals>0,\"Vulnerable\",else:if(framework_metadata_available,\"Not vulnerable\",else:if(activity_susceptibility_traces>0,\"Vulnerable\",else:if(rva_status==\"OPEN\",\"Vulnerable\",else:if(rva_status==\"RESOLVED\",\"Vulnerable (resolved)\",else:if(core_signals>0 and classic_signals==0,\"Not vulnerable\",else:\"Potentially vulnerable\")))))), ImpactStatus=if(confirmed_exploit_traces>0,\"Affected\",else:\"No exploitation evidence\")\n| fieldsAdd version_assessment_source=if(version_signals>0,\"Smartscape runtime version\",else:if(framework_metadata_available,\"Smartscape runtime version \u2014 outside vulnerable list\",else:if(activity_susceptibility_traces>0,\"NemesIIS activity fallback \u2014 runtime unknown\",else:if(rva_status!=\"No RVA assessment\",\"Optional RVA enrichment\",else:\"Insufficient runtime metadata\")))), assessment=if(ImpactStatus==\"Affected\",\"Affected \u2014 exploitation proven\",else:if(VersionStatus==\"Vulnerable\",\"Vulnerable \u2014 version exposure\",else:if(VersionStatus==\"Vulnerable (resolved)\",\"Vulnerable (resolved) \u2014 RVA remediated\",else:if(VersionStatus==\"Not vulnerable\",\"Not vulnerable \u2014 unaffected runtime\",else:\"Potentially vulnerable \u2014 version or patch unverified\"))))\n| filter in(Host,array($Host)) and in(sites,array($Site)) and in(processes,array($Process)) and in(assessment,array($Status))\n| filter VersionStatus==\"Vulnerable\"\n| fieldsAdd discovered_at=timestamp(2026,12,8,0,0,0,timezone:\"UTC\")\n| fieldsAdd days_remaining=toLong((discovered_at+duration(toLong($SLA_days:noquote),unit:\"d\")-now())/1d), severity=\"Critical\", vulnerability=\"CVE-2026-142748\"\n| fields Host, days_remaining, severity, vulnerability, detected_framework_versions\n| sort days_remaining asc"
+      },
+      "15": {
+        "davis": {
+          "davisVisualization": {
+            "isAvailable": true
+          },
+          "enabled": false
+        },
+        "query": "fetch spans\n| filter process.executable.name==\"w3wp.exe\" and dt.agent.module.type==\"iis\"\n| fieldsAdd Host=host.name, Process=dt.process_group.detected_name, Site=splitString(dt.service.name, \":\")[0], trace_key=toString(trace.id)\n| filter in(Host,array($Host)) and in(Process,array($Process)) and in(Site,array($Site)) and in(\"Potentially vulnerable \u2014 version or patch unverified\",array($Status))\n| filter trace_key in [fetch bizevents\n  | filter event.type==\"nemesiis.http.capture_candidate\"\n  | fieldsAdd trace_key=toString(trace.id), confirmed=isNotNull(response.header.x_nemesiis) or isNotNull(response.header.x_vul_triggered) or contains(response.body,\"NEMESIIS-RCE\",caseSensitive:false) or contains(response.body,\"NEMESIIS-END\",caseSensitive:false) or contains(response.header.x_marker,\"hackedhacked\",caseSensitive:false) or contains(response.body,\"machineKey\",caseSensitive:false) or contains(response.body,\"validationKey\",caseSensitive:false) or contains(response.body,\"decryptionKey\",caseSensitive:false), indicator=isNotNull(request.header.x_c) or isNotNull(capture.reason) or contains(request.path,\"shared sub\",caseSensitive:false) or contains(request.path,\"winsxs\",caseSensitive:false)\n  | summarize confirmed_records=countIf(confirmed), indicator_records=countIf(indicator), by:{trace_key}\n  | filter indicator_records>0 and confirmed_records==0\n  | fields trace_key]\n| fieldsAdd DetectionStatus=\"Potential exploitation\"\n| dedup trace_key\n| fields Process, Host, Site, trace_id=trace_key, http_status=http.response.status_code, duration, DetectionStatus\n| sort Host asc, Process asc\n| limit 500",
+        "querySettings": {
+          "defaultSamplingRatio": 10,
+          "defaultScanLimitGbytes": 500,
+          "enableSampling": false,
+          "maxResultMegaBytes": 1,
+          "maxResultRecords": 1000
+        },
+        "title": "Potential exploitation",
+        "type": "data",
+        "visualization": "table",
+        "visualizationSettings": {
+          "autoSelectVisualization": false,
+          "coloring": {
+            "colorRules": [
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-warning-default, #EEA53C)",
+                "field": "DetectionStatus",
+                "metadata": {
+                  "applyTo": "cell",
+                  "fields": [
+                    "DetectionStatus"
+                  ]
+                },
+                "value": "Potential exploitation"
+              }
+            ]
+          },
+          "table": {
+            "hideColumnsForLargeResults": false
+          }
+        }
+      },
+      "16": {
+        "davis": {
+          "davisVisualization": {
+            "isAvailable": true
+          },
+          "enabled": false
+        },
+        "query": "fetch bizevents, from:now()-6h\n| filter event.type == \"nemesiis.http.capture_candidate\"\n| fieldsAdd raw_path=lower(coalesce(request.path,\"\")), raw_params=lower(coalesce(toString(request.parameters),\"\")), ua=lower(coalesce(request.header.user_agent,\"\"))\n| fieldsAdd raw_uri=if(raw_params==\"\" or contains(raw_path,\"?\"),raw_path,else:concat(raw_path,\"?\",raw_params))\n| fieldsAdd prepared_uri=replaceString(replaceString(replaceString(replaceString(replaceString(raw_uri,\"%u201c\",\"%e2%80%9c\"),\"%u201d\",\"%e2%80%9d\"),\"%uff02\",\"%ef%bc%82\"),\"%u2028\",\"%e2%80%a8\"),\"%u2029\",\"%e2%80%a9\")\n| fieldsAdd decoded_uri_once=coalesce(decodeUrl(prepared_uri),prepared_uri)\n| fieldsAdd decoded_uri_twice=coalesce(decodeUrl(decoded_uri_once),decoded_uri_once)\n| fieldsAdd canonical_uri=replaceString(replaceString(replaceString(decoded_uri_twice,\"\u201c\",\"\\\"\"),\"\u201d\",\"\\\"\"),\"\uff02\",\"\\\"\")\n| fieldsAdd vb_breakout=matchesRegex(canonical_uri,\"(?is).*shared\\\\s+sub\\\\s+new.*\") or contains(canonical_uri,\"#end externalsource\"), legacy_multidot=matchesRegex(canonical_uri,\"(?s).*(\\\\.\\\\.\\\\s+|\\\\.{3,})[\\\\\\\\/].*\"), webadmin_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"aspnet_webadmin\") and (contains(canonical_uri,\"default.aspx\") or contains(canonical_uri,\"default.asp\")), accountpage_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"ram-site-accountpage\") and contains(canonical_uri,\"logon.aspx\"), known_ua=contains(ua,\"nemesiis-cve-2026-142748-poc\") or contains(ua,\"nemesiis-go/1.0\")\n| fieldsAdd normalized_attempt=(vb_breakout and legacy_multidot) or webadmin_variant or accountpage_variant\n| fieldsAdd uri_hit=normalized_attempt\n| fieldsAdd assessment=if(uri_hit, \"research_uri_match\", else:if(known_ua, \"known_user_agent_pivot\", else:\"capture_candidate_only\"))\n| fields timestamp, trace.id, span.id, dt.agent.module.type, capture.reason, assessment, uri_hit, known_ua, request.path, request.parameters, request.header.user_agent, request.header.x_c, request.body, response.status_code, response.header.x_nemesiis, response.header.x_vul_triggered, response.body\n| sort timestamp desc\n| limit 100",
+        "querySettings": {
+          "defaultSamplingRatio": 10,
+          "defaultScanLimitGbytes": 500,
+          "enableSampling": false,
+          "maxResultMegaBytes": 10,
+          "maxResultRecords": 100
+        },
+        "title": "Candidate assessment and captured evidence",
+        "type": "data",
+        "visualization": "table",
+        "visualizationSettings": {
+          "autoSelectVisualization": false,
+          "coloring": {
+            "colorRules": [
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-critical-default, #C62239)",
+                "field": "assessment",
+                "metadata": {
+                  "applyTo": "cell",
+                  "fields": [
+                    "assessment"
+                  ]
+                },
+                "value": "research_uri_match"
+              },
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-warning-default, #EEA53C)",
+                "field": "assessment",
+                "metadata": {
+                  "applyTo": "cell",
+                  "fields": [
+                    "assessment"
+                  ]
+                },
+                "value": "known_user_agent_pivot"
+              },
+              {
+                "colorMode": "custom-color",
+                "comparator": "=",
+                "customColor": "var(--dt-colors-charts-status-neutral-default, #6D6D6D)",
+                "field": "assessment",
+                "metadata": {
+                  "applyTo": "cell",
+                  "fields": [
+                    "assessment"
+                  ]
+                },
+                "value": "capture_candidate_only"
+              }
+            ]
+          },
+          "table": {
+            "hideColumnsForLargeResults": false
+          }
+        }
+      },
+      "17": {
+        "davis": {
+          "davisVisualization": {
+            "isAvailable": true
+          },
+          "enabled": false
+        },
+        "querySettings": {
+          "defaultSamplingRatio": 10,
+          "defaultScanLimitGbytes": 500,
+          "enableSampling": false,
+          "maxResultMegaBytes": 1,
+          "maxResultRecords": 1000
+        },
+        "title": "Affected IIS servers by host \u2014 vulnerability proof",
+        "type": "data",
+        "visualization": "treemap",
+        "visualizationSettings": {
+          "autoSelectVisualization": false,
+          "dataMapping": {
+            "nodes": "Host"
+          },
+          "legend": {
+            "showLegend": false
+          }
+        },
+        "query": "fetch logs\n| filter isNotNull(web_server.iis.site_name) and isNotNull(host.name)\n| fields Host=host.name, Site=web_server.iis.site_name, Process=dt.process_group.detected_name, source=\"IIS logs\", seen=timestamp, ClassicSignal=0, CoreSignal=0\n| append [fetch spans | filter process.executable.name==\"w3wp.exe\" and isNotNull(host.name) | fields Host=host.name, Site=splitString(dt.service.name,\":\")[0], Process=dt.process_group.detected_name, source=\"OneAgent spans\", seen=start_time, ClassicSignal=if(contains(coalesce(span.name,\"\"),\"AspNetNotifications\",caseSensitive:false),1,else:0), CoreSignal=if(contains(lower(coalesce(process.runtime.name,\"\")),\"core\") or startsWith(coalesce(process.runtime.version,\"\"),\"5.\") or startsWith(coalesce(process.runtime.version,\"\"),\"6.\") or startsWith(coalesce(process.runtime.version,\"\"),\"7.\") or startsWith(coalesce(process.runtime.version,\"\"),\"8.\") or startsWith(coalesce(process.runtime.version,\"\"),\"9.\"),1,else:0)]\n| append [timeseries iis_requests=avg(dt.runtime.iis.requests), by:{host.name} | fields Host=host.name, Site=\"\", Process=\"\", source=\"IIS metrics\", seen=now(), ClassicSignal=0, CoreSignal=0]\n| filter isNotNull(Host) and Host!=\"\"\n| summarize {sources=collectDistinct(source), sites=collectDistinct(if(source==\"IIS logs\" and Site!=\"\",Site)), processes=collectDistinct(if(Process!=\"\",Process)), classic_signals=sum(ClassicSignal), core_signals=sum(CoreSignal), last_seen=max(seen)}, by:{Host}\n| fieldsAdd sites=arrayRemoveNulls(sites), processes=arrayRemoveNulls(processes)\n| lookup [smartscapeNodes \"HOST\" | fields host_key=name, os_version=os.version, host_ip=ip], sourceField:Host, lookupField:host_key, fields:{os_version,host_ip}\n| fieldsAdd runtime_key=concat(Host,\"|\",if(arraySize(processes)>0,processes[0],else:\"\"))\n| lookup [smartscapeNodes \"PROCESS\"\n  | filter isNotNull(host.name) and isNotNull(dt.process_group.detected_name)\n  | fieldsAdd runtime_key=concat(host.name,\"|\",dt.process_group.detected_name)\n  | expand framework=process.software_technologies.dotnet\n  | fieldsAdd framework_version=coalesce(framework[version],\"\"), framework_type=coalesce(framework[type],\"\"), framework_major=toLong(splitString(coalesce(framework[version],\"\"),\".\")[0]), framework_minor=toLong(splitString(coalesce(framework[version],\"\"),\".\")[1]), framework_build=toLong(splitString(coalesce(framework[version],\"\"),\".\")[2])\n  | filter in(framework_type,array(\"DOTNET\",\"ASP_DOTNET\")) and framework_version!=\"\"\n  | fieldsAdd framework_vulnerable=(framework_major==3 and framework_minor==5) or startsWith(framework_version,\"4.6.2\") or startsWith(framework_version,\"4.7.0\") or startsWith(framework_version,\"4.7.1\") or startsWith(framework_version,\"4.7.2\") or (framework_major==4 and framework_minor==8 and framework_build<4813) or framework_version==\"4.8.1\" or startsWith(framework_version,\"4.8.1.\")\n  | summarize detected_framework_versions=collectDistinct(framework_version), framework_metadata_count=count(), version_signals=countIf(framework_vulnerable), by:{runtime_key}], sourceField:runtime_key, lookupField:runtime_key, fields:{detected_framework_versions,framework_metadata_count,version_signals}\n| fieldsAdd framework_metadata_available=coalesce(framework_metadata_count,0)>0, detected_framework_versions=if(coalesce(framework_metadata_count,0)>0,detected_framework_versions,else:array(\"Unknown\")), version_signals=coalesce(version_signals,0)\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\" and dt.agent.module.type==\"iis\" and isNotNull(host.name)\n  | fieldsAdd activity_trace=toString(trace.id)\n  | filter activity_trace in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n  | fieldsAdd activity_trace=toString(trace.id)\n| fieldsAdd raw_path=lower(coalesce(request.path,\"\")), raw_params=lower(coalesce(toString(request.parameters),\"\")), ua=lower(coalesce(request.header.user_agent,\"\"))\n| fieldsAdd raw_uri=if(raw_params==\"\" or contains(raw_path,\"?\"),raw_path,else:concat(raw_path,\"?\",raw_params))\n| fieldsAdd prepared_uri=replaceString(replaceString(replaceString(replaceString(replaceString(raw_uri,\"%u201c\",\"%e2%80%9c\"),\"%u201d\",\"%e2%80%9d\"),\"%uff02\",\"%ef%bc%82\"),\"%u2028\",\"%e2%80%a8\"),\"%u2029\",\"%e2%80%a9\")\n| fieldsAdd decoded_uri_once=coalesce(decodeUrl(prepared_uri),prepared_uri)\n| fieldsAdd decoded_uri_twice=coalesce(decodeUrl(decoded_uri_once),decoded_uri_once)\n| fieldsAdd canonical_uri=replaceString(replaceString(replaceString(decoded_uri_twice,\"\u201c\",\"\\\"\"),\"\u201d\",\"\\\"\"),\"\uff02\",\"\\\"\")\n| fieldsAdd vb_breakout=matchesRegex(canonical_uri,\"(?is).*shared\\\\s+sub\\\\s+new.*\") or contains(canonical_uri,\"#end externalsource\"), legacy_multidot=matchesRegex(canonical_uri,\"(?s).*(\\\\.\\\\.\\\\s+|\\\\.{3,})[\\\\\\\\/].*\"), webadmin_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"aspnet_webadmin\") and (contains(canonical_uri,\"default.aspx\") or contains(canonical_uri,\"default.asp\")), accountpage_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"ram-site-accountpage\") and contains(canonical_uri,\"logon.aspx\"), known_ua=contains(ua,\"nemesiis-cve-2026-142748-poc\") or contains(ua,\"nemesiis-go/1.0\")\n| fieldsAdd normalized_attempt=(vb_breakout and legacy_multidot) or webadmin_variant or accountpage_variant\n| fieldsAdd uri_hit=normalized_attempt\n    | filter uri_hit or known_ua\n    | fields activity_trace]\n  | summarize activity_susceptibility_traces=countDistinctExact(activity_trace), by:{activity_host=host.name}], sourceField:Host, lookupField:activity_host, fields:{activity_susceptibility_traces}\n| lookup [fetch spans\n  | filter process.executable.name==\"w3wp.exe\"\n  | fieldsAdd trace_key=toString(trace.id)\n  | filter trace_key in [fetch bizevents\n    | filter event.type==\"nemesiis.http.capture_candidate\"\n    | fieldsAdd trace_key=toString(trace.id)\n    | filter isNotNull(response.header.x_nemesiis) or isNotNull(response.header.x_vul_triggered) or contains(response.body,\"NEMESIIS-RCE\",caseSensitive:false) or contains(response.body,\"NEMESIIS-END\",caseSensitive:false) or contains(response.header.x_marker,\"hackedhacked\",caseSensitive:false) or contains(response.body,\"machineKey\",caseSensitive:false) or contains(response.body,\"validationKey\",caseSensitive:false) or contains(response.body,\"decryptionKey\",caseSensitive:false)\n    | fields trace_key]\n  | summarize confirmed_exploit_traces=countDistinctExact(trace_key), by:{evidence_host=host.name}], sourceField:Host, lookupField:evidence_host, fields:{confirmed_exploit_traces}\n| lookup [fetch security.events, from:now()-30m\n  | filter event.provider==\"Dynatrace\"\n  | filter in(event.type,array(\"VULNERABILITY_STATE_REPORT_EVENT\",\"VULNERABILITY_STATUS_CHANGE_EVENT\",\"VULNERABILITY_TRACKING_LINK_CHANGE_EVENT\")) and event.level==\"ENTITY\"\n  | dedup {vulnerability.display_id,affected_entity.id}, sort:{timestamp desc}\n  | filter in(\"CVE-2026-142748\",vulnerability.references.cve)\n  | expand rva_host=related_entities.host.names\n  | summarize rva_status=takeAny(vulnerability.resolution.status), by:{rva_host}], sourceField:Host, lookupField:rva_host, fields:{rva_status}\n| fieldsAdd activity_susceptibility_traces=coalesce(activity_susceptibility_traces,0), confirmed_exploit_traces=coalesce(confirmed_exploit_traces,0), rva_status=coalesce(rva_status,\"No RVA assessment\")\n| fieldsAdd VersionStatus=if(version_signals>0,\"Vulnerable\",else:if(framework_metadata_available,\"Not vulnerable\",else:if(activity_susceptibility_traces>0,\"Vulnerable\",else:if(rva_status==\"OPEN\",\"Vulnerable\",else:if(rva_status==\"RESOLVED\",\"Vulnerable (resolved)\",else:if(core_signals>0 and classic_signals==0,\"Not vulnerable\",else:\"Potentially vulnerable\")))))), ImpactStatus=if(confirmed_exploit_traces>0,\"Affected\",else:\"No exploitation evidence\")\n| fieldsAdd version_assessment_source=if(version_signals>0,\"Smartscape runtime version\",else:if(framework_metadata_available,\"Smartscape runtime version \u2014 outside vulnerable list\",else:if(activity_susceptibility_traces>0,\"NemesIIS activity fallback \u2014 runtime unknown\",else:if(rva_status!=\"No RVA assessment\",\"Optional RVA enrichment\",else:\"Insufficient runtime metadata\")))), assessment=if(ImpactStatus==\"Affected\",\"Affected \u2014 exploitation proven\",else:if(VersionStatus==\"Vulnerable\",\"Vulnerable \u2014 version exposure\",else:if(VersionStatus==\"Vulnerable (resolved)\",\"Vulnerable (resolved) \u2014 RVA remediated\",else:if(VersionStatus==\"Not vulnerable\",\"Not vulnerable \u2014 unaffected runtime\",else:\"Potentially vulnerable \u2014 version or patch unverified\"))))\n| filter in(Host,array($Host)) and in(sites,array($Site)) and in(processes,array($Process)) and in(assessment,array($Status))\n| filter VersionStatus==\"Vulnerable\"\n| fieldsAdd vulnerability_proof=if(version_signals>0,version_signals,else:if(activity_susceptibility_traces>0,activity_susceptibility_traces,else:1))\n| fields Host, vulnerability_proof"
+      },
+      "18": {
+        "davis": {
+          "davisVisualization": {
+            "isAvailable": true
+          },
+          "enabled": false
+        },
+        "querySettings": {
+          "defaultSamplingRatio": 10,
+          "defaultScanLimitGbytes": 500,
+          "enableSampling": false,
+          "maxResultMegaBytes": 1,
+          "maxResultRecords": 1000
+        },
+        "title": "Top 10 URIs with exploitation evidence",
+        "type": "data",
+        "visualization": "topList",
+        "visualizationSettings": {
+          "autoSelectVisualization": false,
+          "coloring": {
+            "colorRules": [
+              {
+                "colorMode": "color-palette",
+                "colorPalette": "red",
+                "comparator": "= *value*",
+                "field": "DT.name",
+                "value": ""
+              }
+            ]
+          }
+        },
+        "query": "fetch spans\n| filter process.executable.name==\"w3wp.exe\" and dt.agent.module.type==\"iis\"\n| fieldsAdd Host=host.name, Process=dt.process_group.detected_name, Site=splitString(dt.service.name,\":\" )[0], trace_key=toString(trace.id), URI=coalesce(url.path,http.route,span.name)\n| filter in(Host,array($Host)) and in(Process,array($Process)) and in(Site,array($Site))\n| filter trace_key in [fetch bizevents\n  | filter event.type==\"nemesiis.http.capture_candidate\"\n  | fieldsAdd trace_key=toString(trace.id)\n  | filter isNotNull(response.header.x_nemesiis) or isNotNull(response.header.x_vul_triggered) or contains(response.body,\"NEMESIIS-RCE\",caseSensitive:false) or contains(response.body,\"NEMESIIS-END\",caseSensitive:false) or contains(response.header.x_marker,\"hackedhacked\",caseSensitive:false) or contains(response.body,\"machineKey\",caseSensitive:false) or contains(response.body,\"validationKey\",caseSensitive:false) or contains(response.body,\"decryptionKey\",caseSensitive:false)\n  | fields trace_key]\n| filter isNotNull(URI) and URI!=\"\"\n| summarize confirmed_exploit_traces=countDistinctExact(trace_key), by:{URI}\n| filter confirmed_exploit_traces>0\n| sort confirmed_exploit_traces desc\n| limit 10"
+      },
+      "19": {
+        "davis": {
+          "davisVisualization": {
+            "isAvailable": true
+          },
+          "enabled": false
+        },
+        "querySettings": {
+          "defaultSamplingRatio": 10,
+          "defaultScanLimitGbytes": 500,
+          "enableSampling": false,
+          "maxResultMegaBytes": 1,
+          "maxResultRecords": 1000
+        },
+        "title": "Top 10 source IPs with exploitation evidence",
+        "type": "data",
+        "visualization": "topList",
+        "visualizationSettings": {
+          "autoSelectVisualization": false,
+          "coloring": {
+            "colorRules": [
+              {
+                "color": "var(--dt-colors-charts-loglevel-emergency-default, #8e0021)",
+                "colorMode": "single-color",
+                "comparator": "= *value*",
+                "field": "DT.name",
+                "value": ""
+              }
+            ]
+          }
+        },
+        "query": "fetch spans\n| filter process.executable.name==\"w3wp.exe\" and dt.agent.module.type==\"iis\"\n| fieldsAdd Host=host.name, Process=dt.process_group.detected_name, Site=splitString(dt.service.name,\":\" )[0], trace_key=toString(trace.id), SourceIP=toString(client.ip)\n| filter in(Host,array($Host)) and in(Process,array($Process)) and in(Site,array($Site))\n| filter trace_key in [fetch bizevents\n  | filter event.type==\"nemesiis.http.capture_candidate\"\n  | fieldsAdd trace_key=toString(trace.id)\n  | filter isNotNull(response.header.x_nemesiis) or isNotNull(response.header.x_vul_triggered) or contains(response.body,\"NEMESIIS-RCE\",caseSensitive:false) or contains(response.body,\"NEMESIIS-END\",caseSensitive:false) or contains(response.header.x_marker,\"hackedhacked\",caseSensitive:false) or contains(response.body,\"machineKey\",caseSensitive:false) or contains(response.body,\"validationKey\",caseSensitive:false) or contains(response.body,\"decryptionKey\",caseSensitive:false)\n  | fields trace_key]\n| filter isNotNull(client.ip)\n| summarize confirmed_exploit_traces=countDistinctExact(trace_key), by:{SourceIP}\n| filter confirmed_exploit_traces>0\n| sort confirmed_exploit_traces desc\n| limit 10"
+      },
+      "2fb7bdde-aa88-43a9-acfb-a7a5e40101ab": {
+        "content": "## Confirmed Exploitation & Capture Evidence ",
+        "markdownSettings": {
+          "backgroundColor": "var(--dt-colors-charts-loglevel-debug-default, #8e5fff)",
+          "horizontalAlignment": "left",
+          "verticalAlignment": "center"
+        },
+        "type": "markdown"
+      },
+      "20": {
+        "title": "All source IPs \u2014 exploitation evidence map",
+        "type": "data",
+        "query": "fetch spans\n| filter process.executable.name==\"w3wp.exe\" and dt.agent.module.type==\"iis\" and isNotNull(client.ip)\n| fieldsAdd Host=host.name, Process=dt.process_group.detected_name, Site=splitString(dt.service.name,\":\")[0], trace_key=toString(trace.id), SourceIP=toString(client.ip)\n| filter in(Host,array($Host)) and in(Process,array($Process)) and in(Site,array($Site))\n| filter trace_key in [fetch bizevents\n  | filter event.type==\"nemesiis.http.capture_candidate\"\n  | fieldsAdd trace_key=toString(trace.id)\n  | filter isNotNull(response.header.x_nemesiis) or isNotNull(response.header.x_vul_triggered) or contains(response.body,\"NEMESIIS-RCE\",caseSensitive:false) or contains(response.body,\"NEMESIIS-END\",caseSensitive:false) or contains(response.header.x_marker,\"hackedhacked\",caseSensitive:false) or contains(response.body,\"machineKey\",caseSensitive:false) or contains(response.body,\"validationKey\",caseSensitive:false) or contains(response.body,\"decryptionKey\",caseSensitive:false)\n  | fields trace_key]\n| fieldsAdd private_ip=ipIn(client.ip,\"10.0.0.0/8\") or ipIn(client.ip,\"172.16.0.0/12\") or ipIn(client.ip,\"192.168.0.0/16\") or ipIn(client.ip,\"127.0.0.0/8\") or ipIn(client.ip,\"169.254.0.0/16\") or ipIn(client.ip,\"fc00::/7\") or ipIn(client.ip,\"fe80::/10\") or SourceIP==\"::1\"\n| fieldsAdd latitude=if(private_ip,39.8283,else:coalesce(client.geo.location.latitude,geo.location.latitude)), longitude=if(private_ip,-98.5795,else:coalesce(client.geo.location.longitude,geo.location.longitude)), city=if(private_ip,\"Geographic center\",else:coalesce(client.geo.city.name,geo.city.name,\"Unknown\")), country=if(private_ip,\"United States\",else:coalesce(client.geo.country.name,geo.country.name,\"Unknown\")), location_source=if(private_ip,\"Private IP fallback\",else:\"GeoIP\")\n| summarize confirmed_exploit_traces=countDistinctExact(trace_key), latitude=takeAny(latitude), longitude=takeAny(longitude), city=takeAny(city), country=takeAny(country), location_source=takeAny(location_source), by:{SourceIP}\n| filter isNotNull(latitude) and isNotNull(longitude)\n| sort confirmed_exploit_traces desc\n| fields SourceIP, latitude, longitude, confirmed_exploit_traces, city, country, location_source",
+        "visualization": "dotMap",
+        "visualizationSettings": {
+          "autoSelectVisualization": false,
+          "colorModeType": {
+            "colorPalette": "log-level"
+          },
+          "dataMapping": {
+            "latitude": "latitude",
+            "longitude": "longitude",
+            "dimension": "SourceIP",
+            "displayedFields": [
+              "SourceIP",
+              "confirmed_exploit_traces",
+              "city",
+              "country",
+              "location_source"
+            ]
+          },
+          "mapView": {
+            "longitude": -98.5795,
+            "latitude": 39.8283
+          }
+        },
+        "querySettings": {
+          "maxResultRecords": 1000,
+          "defaultScanLimitGbytes": 500,
+          "maxResultMegaBytes": 1,
+          "defaultSamplingRatio": 10,
+          "enableSampling": false
+        },
+        "davis": {
+          "enabled": false,
+          "davisVisualization": {
+            "isAvailable": true
+          }
+        }
+      }
+    },
+    "variables": [
+      {
+        "defaultValue": [
+          "3420b2ac-f1cf-4b24-b62d-61ba1ba8ed05*"
+        ],
+        "editable": true,
+        "input": "fetch logs\n| filter isNotNull(web_server.iis.site_name) and isNotNull(host.name)\n| fields Host=host.name\n| append [fetch spans | filter process.executable.name==\"w3wp.exe\" and isNotNull(host.name) | fields Host=host.name]\n| append [timeseries iis_requests=avg(dt.runtime.iis.requests), by:{host.name} | fields Host=host.name]\n| filter isNotNull(Host) and Host!=\"\"\n| dedup Host\n| fields Host\n| sort Host asc",
+        "key": "Host",
+        "multiple": true,
+        "name": "Host",
+        "type": "query",
+        "version": 3,
+        "visible": true
+      },
+      {
+        "defaultValue": [
+          "3420b2ac-f1cf-4b24-b62d-61ba1ba8ed05*"
+        ],
+        "editable": true,
+        "input": "fetch spans\n| filter in(host.name,array($Host)) and process.executable.name==\"w3wp.exe\" and isNotNull(dt.process_group.detected_name)\n| dedup dt.process_group.detected_name\n| fields Process=dt.process_group.detected_name\n| sort Process asc",
+        "key": "Process",
+        "multiple": true,
+        "name": "Process",
+        "type": "query",
+        "version": 3,
+        "visible": true
+      },
+      {
+        "defaultValue": [
+          "3420b2ac-f1cf-4b24-b62d-61ba1ba8ed05*"
+        ],
+        "editable": true,
+        "input": "Affected \u2014 exploitation proven,Vulnerable \u2014 version exposure,Vulnerable (resolved) \u2014 RVA remediated,Potentially vulnerable \u2014 version or patch unverified,Not vulnerable \u2014 unaffected runtime",
+        "key": "Status",
+        "multiple": true,
+        "name": "Assessment",
+        "type": "csv",
+        "version": 3,
+        "visible": true
+      },
+      {
+        "defaultValue": [
+          "3420b2ac-f1cf-4b24-b62d-61ba1ba8ed05*"
+        ],
+        "editable": true,
+        "input": "fetch logs\n| filter in(host.name,array($Host)) and isNotNull(web_server.iis.site_name) and web_server.iis.site_name!=\"\"\n| dedup web_server.iis.site_name\n| fields Site=web_server.iis.site_name\n| sort Site asc",
+        "key": "Site",
+        "multiple": true,
+        "name": "Site",
+        "type": "query",
+        "version": 3,
+        "visible": true
+      },
+      {
+        "defaultValue": "30",
+        "editable": true,
+        "key": "SLA_days",
+        "name": "SLA_days",
+        "type": "text",
+        "version": 3,
+        "visible": true
+      }
+    ],
+    "version": 22
+  }
+}

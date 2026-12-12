@@ -1,0 +1,63 @@
+{
+  "schemaId": "builtin:davis.anomaly-detectors",
+  "scope": "environment",
+  "value": {
+    "title": "NemesIIS | Suspicious activity without confirmation",
+    "description": "Warning-level NemesIIS activity grouped per IIS host when normalized request indicators are present but no confirmation evidence exists on the same trace. Handles encoded IIS and decoded .NET path representations.",
+    "enabled": false,
+    "source": "NemesIIS customer kit",
+    "analyzer": {
+      "name": "dt.statistics.anomaly_detection.RecordAnomalyDetectionAnalyzer",
+      "input": [
+        {
+          "key": "query.expression",
+          "value": "fetch spans, from:-15m\n| filter process.executable.name==\"w3wp.exe\" and dt.agent.module.type==\"iis\" and isNotNull(host.name)\n| fieldsAdd trace_key=toString(trace.id), Host=host.name, Process=dt.process_group.detected_name, Site=splitString(dt.service.name,\":\")[0], SourceIP=toString(client.ip)\n| filter trace_key in [fetch bizevents, from:-15m\n  | filter event.type==\"nemesiis.http.capture_candidate\"\n  | fieldsAdd trace_key=toString(trace.id)\n  | fieldsAdd raw_path=lower(coalesce(request.path,\"\")), raw_params=lower(coalesce(toString(request.parameters),\"\")), ua=lower(coalesce(request.header.user_agent,\"\"))\n  | fieldsAdd raw_uri=if(raw_params==\"\" or contains(raw_path,\"?\"),raw_path,else:concat(raw_path,\"?\",raw_params))\n  | fieldsAdd prepared_uri=replaceString(replaceString(replaceString(replaceString(replaceString(raw_uri,\"%u201c\",\"%e2%80%9c\"),\"%u201d\",\"%e2%80%9d\"),\"%uff02\",\"%ef%bc%82\"),\"%u2028\",\"%e2%80%a8\"),\"%u2029\",\"%e2%80%a9\")\n  | fieldsAdd decoded_uri_once=coalesce(decodeUrl(prepared_uri),prepared_uri)\n  | fieldsAdd decoded_uri_twice=coalesce(decodeUrl(decoded_uri_once),decoded_uri_once)\n  | fieldsAdd canonical_uri=replaceString(replaceString(replaceString(decoded_uri_twice,\"\u201c\",\"\\\"\"),\"\u201d\",\"\\\"\"),\"\uff02\",\"\\\"\")\n  | fieldsAdd vb_breakout=matchesRegex(canonical_uri,\"(?is).*shared\\\\s+sub\\\\s+new.*\") or contains(canonical_uri,\"#end externalsource\"), legacy_multidot=matchesRegex(canonical_uri,\"(?s).*(\\\\.\\\\.\\\\s+|\\\\.{3,})[\\\\\\\\/].*\"), webadmin_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"aspnet_webadmin\") and (contains(canonical_uri,\"default.aspx\") or contains(canonical_uri,\"default.asp\")), accountpage_variant=contains(canonical_uri,\"winsxs\") and contains(canonical_uri,\"ram-site-accountpage\") and contains(canonical_uri,\"logon.aspx\"), known_ua=contains(ua,\"nemesiis-cve-2026-142748-poc\") or contains(ua,\"nemesiis-go/1.0\")\n  | fieldsAdd normalized_attempt=(vb_breakout and legacy_multidot) or webadmin_variant or accountpage_variant\n  | fieldsAdd confirmed=isNotNull(response.header.x_nemesiis) or isNotNull(response.header.x_vul_triggered) or contains(response.header.x_marker,\"hackedhacked\",caseSensitive:false) or contains(response.body,\"NEMESIIS-RCE\",caseSensitive:false) or contains(response.body,\"NEMESIIS-END\",caseSensitive:false) or contains(response.body,\"machineKey\",caseSensitive:false) or contains(response.body,\"validationKey\",caseSensitive:false) or contains(response.body,\"decryptionKey\",caseSensitive:false)\n  | fieldsAdd indicator=isNotNull(request.header.x_c) or normalized_attempt or known_ua\n  | summarize {confirmed_records=countIf(confirmed), indicator_records=countIf(indicator)}, by:{trace_key}\n  | filter indicator_records>0 and confirmed_records==0\n  | fields trace_key]\n| summarize {suspicious_traces=countDistinctExact(trace_key), source_ips=collectDistinct(SourceIP), processes=collectDistinct(Process), sites=collectDistinct(Site), first_seen=min(start_time), last_seen=max(start_time)}, by:{dt.smartscape.host,Host}\n| filter suspicious_traces>0"
+        },
+        {
+          "key": "alertIdentityFields[0]",
+          "value": "Host"
+        }
+      ]
+    },
+    "eventTemplate": {
+      "properties": [
+        {
+          "key": "dt.source_entity",
+          "value": "{dims:dt.smartscape.host}"
+        },
+        {
+          "key": "event.type",
+          "value": "CUSTOM_ALERT"
+        },
+        {
+          "key": "event.name",
+          "value": "Warning: suspicious NemesIIS activity on {Host}"
+        },
+        {
+          "key": "event.description",
+          "value": "NemesIIS request indicators without confirmation evidence were observed on {Host}. Distinct traces: {suspicious_traces}. Source IPs: {source_ips}. Processes: {processes}. Sites: {sites}. Window: {first_seen} to {last_seen}."
+        },
+        {
+          "key": "dt.alert_group",
+          "value": "nemesiis"
+        },
+        {
+          "key": "nemesiis.severity",
+          "value": "warning"
+        },
+        {
+          "key": "rule_id",
+          "value": "nemesiis_suspicious_activity"
+        },
+        {
+          "key": "cve",
+          "value": "CVE-2026-142748"
+        }
+      ]
+    },
+    "executionSettings": {
+      "actor": "00000000-0000-0000-0000-000000000000",
+      "delay": 300
+    }
+  }
+}

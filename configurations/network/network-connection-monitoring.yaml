@@ -1,0 +1,10 @@
+schemaid: builtin:network-connection-monitoring
+scope: environment
+value:
+  enabled: true
+  enabledClassic: false
+  reportedConnections: all
+  ipFilterMode: all
+  aggregation:
+    interval: 1
+    rateLimit: 1000

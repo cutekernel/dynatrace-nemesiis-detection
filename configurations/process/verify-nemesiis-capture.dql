@@ -1,0 +1,66 @@
+fetch bizevents, from:now()-6h
+| filter event.type == "nemesiis.http.capture_candidate"
+| fieldsAdd
+    ua = lower(coalesce(request.header.user_agent, "")),
+    raw_path = lower(coalesce(request.path, "")),
+    raw_params = lower(coalesce(toString(request.parameters), ""))
+| fieldsAdd
+    raw_uri = if(raw_params == "" or contains(raw_path, "?"),
+      raw_path,
+      else: concat(raw_path, "?", raw_params))
+| fieldsAdd
+    prepared_uri = replaceString(replaceString(replaceString(replaceString(replaceString(
+      raw_uri,
+      "%u201c", "%e2%80%9c"),
+      "%u201d", "%e2%80%9d"),
+      "%uff02", "%ef%bc%82"),
+      "%u2028", "%e2%80%a8"),
+      "%u2029", "%e2%80%a9")
+| fieldsAdd decoded_uri_once = coalesce(decodeUrl(prepared_uri), prepared_uri)
+| fieldsAdd decoded_uri_twice = coalesce(decodeUrl(decoded_uri_once), decoded_uri_once)
+| fieldsAdd
+    canonical_uri = replaceString(replaceString(replaceString(
+      decoded_uri_twice, "“", "\""), "”", "\""), "＂", "\"")
+| fieldsAdd
+    vb_breakout = matchesRegex(canonical_uri, "(?is).*shared\\s+sub\\s+new.*")
+      or contains(canonical_uri, "#end externalsource"),
+    legacy_multidot = matchesRegex(canonical_uri, "(?s).*(\\.\\.\\s+|\\.{3,})[\\\\/].*"),
+    webadmin_variant = contains(canonical_uri, "winsxs")
+      and contains(canonical_uri, "aspnet_webadmin")
+      and (contains(canonical_uri, "default.aspx") or contains(canonical_uri, "default.asp")),
+    accountpage_variant = contains(canonical_uri, "winsxs")
+      and contains(canonical_uri, "ram-site-accountpage")
+      and contains(canonical_uri, "logon.aspx"),
+    known_ua = contains(ua, "nemesiis-cve-2026-142748-poc") or contains(ua, "nemesiis-go/1.0")
+| fieldsAdd
+    uri_hit = (vb_breakout and legacy_multidot) or webadmin_variant or accountpage_variant
+| fieldsAdd
+    assessment = if(uri_hit, "research_uri_match",
+      else: if(known_ua, "known_user_agent_pivot",
+      else: "capture_candidate_only"))
+| fields
+    timestamp,
+    event.provider,
+    event.type,
+    event.category,
+    capture.reason,
+    assessment,
+    uri_hit,
+    vb_breakout,
+    legacy_multidot,
+    webadmin_variant,
+    accountpage_variant,
+    known_ua,
+    trace.id,
+    request.parameters,
+    request.path,
+    canonical_uri,
+    request.header.user_agent,
+    request.header.x_c,
+    request.body,
+    response.status_code,
+    response.header.x_nemesiis,
+    response.header.x_vul_triggered,
+    response.header.x_marker,
+    response.body
+| sort timestamp desc

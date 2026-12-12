@@ -1,0 +1,105 @@
+{
+  "enabled": true,
+  "ruleName": "NemesIIS WinSxS path candidate",
+  "triggers": [
+    {
+      "source": {
+        "dataSource": "request.path"
+      },
+      "type": "CONTAINS",
+      "value": "WinSxS",
+      "caseSensitive": false
+    }
+  ],
+  "event": {
+    "provider": {
+      "sourceType": "constant.string",
+      "source": "Dynatrace OneAgent"
+    },
+    "type": {
+      "sourceType": "constant.string",
+      "source": "nemesiis.http.capture_candidate"
+    },
+    "category": {
+      "sourceType": "constant.string",
+      "source": "security"
+    },
+    "data": [
+      {
+        "name": "capture.reason",
+        "source": {
+          "sourceType": "constant.string",
+          "source": "winsxs_path"
+        }
+      },
+      {
+        "name": "request.parameters",
+        "source": {
+          "sourceType": "request.parameters",
+          "path": "*"
+        }
+      },
+      {
+        "name": "request.path",
+        "source": {
+          "sourceType": "request.path"
+        }
+      },
+      {
+        "name": "request.body",
+        "source": {
+          "sourceType": "request.body",
+          "path": "*"
+        }
+      },
+      {
+        "name": "request.header.user_agent",
+        "source": {
+          "sourceType": "request.headers",
+          "path": "User-Agent"
+        }
+      },
+      {
+        "name": "request.header.x_c",
+        "source": {
+          "sourceType": "request.headers",
+          "path": "X-C"
+        }
+      },
+      {
+        "name": "response.body",
+        "source": {
+          "sourceType": "response.body",
+          "path": "*"
+        }
+      },
+      {
+        "name": "response.header.x_nemesiis",
+        "source": {
+          "sourceType": "response.headers",
+          "path": "X-NemesIIS"
+        }
+      },
+      {
+        "name": "response.header.x_vul_triggered",
+        "source": {
+          "sourceType": "response.headers",
+          "path": "X-VulTriggered"
+        }
+      },
+      {
+        "name": "response.header.x_marker",
+        "source": {
+          "sourceType": "response.headers",
+          "path": "X-Marker"
+        }
+      },
+      {
+        "name": "response.status_code",
+        "source": {
+          "sourceType": "response.statusCode"
+        }
+      }
+    ]
+  }
+}

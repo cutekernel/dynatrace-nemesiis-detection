@@ -9,8 +9,9 @@ optional, yet recommended, OneAgent network-flow visibility.
 
 ## Dashboard demo
 
-If the video does not render in your Markdown viewer, use the
-[direct dashboard demo link](./dashboards/chrome_15giG9gYXq.mp4).
+![NemesIIS dashboard demonstration](./dashboards/chrome_15giG9gYXq.gif)
+
+[Open the dashboard demonstration directly](./dashboards/chrome_15giG9gYXq.gif).
 
 ## What this kit detects
 

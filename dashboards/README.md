@@ -7,7 +7,8 @@ detection, exposure assessment, investigation, and response.
 
 - [`nemesiis-detection-response.json`](./nemesiis-detection-response.json) —
   importable Dynatrace dashboard definition.
-- [`chrome_15giG9gYXq.mp4`](./chrome_15giG9gYXq.mp4) — dashboard demonstration.
+- [`chrome_15giG9gYXq.gif`](./chrome_15giG9gYXq.gif) — dashboard demonstration
+  for GitHub and other Markdown viewers.
 
 ## Before importing
 

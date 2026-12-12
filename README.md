@@ -11,8 +11,6 @@ optional, yet recommended, OneAgent network-flow visibility.
 
 ![NemesIIS dashboard demonstration](./dashboards/chrome_15giG9gYXq.gif)
 
-[Open the dashboard demonstration directly](./dashboards/chrome_15giG9gYXq.gif).
-
 ## What this kit detects
 
 - **Critical — confirmed exploitation evidence:** response headers, response

@@ -3,15 +3,35 @@
 This directory contains portable Dynatrace and OneAgent configuration for the
 NemesIIS detection kit.
 
+## Interactive CLI
+
+From this directory:
+
+```bash
+./configure-nemesiis-detection.py
+```
+
+Without `--context`, choose a known dtctl context or set one up. New contexts can
+use **OAuth** (browser login via `dtctl auth login`) or an **API token** (input is
+hidden and never printed). Pass `--context <name>` to skip the picker.
+
+The menu previews every change and asks before applying. It wraps
+[`network/configure-network-flows.py`](./network/configure-network-flows.py) and
+[`runtime_application_protection/configure-runtime-application-protection.py`](./runtime_application_protection/configure-runtime-application-protection.py),
+disables IP masking (`builtin:preferences.ipaddressmasking`), and applies the
+process capture package from [`process/dynatrace-iis-deep-monitoring.md`](./process/dynatrace-iis-deep-monitoring.md).
+
+Optional flags: `--context`, `--process-group-id`, `--host-id`.
+
 ## Configuration areas
 
 - [`process`](./process/) — IIS deep monitoring, incoming HTTP business-event
   capture, response evidence capture, and end-to-end verification.
-- [`network`](./network/) — detailed OneAgent network connection monitoring for
-  host/process-to-peer investigation context.
+- [`network`](./network/) — detailed OneAgent network connection monitoring and
+  IP masking disablement for host/process-to-peer investigation context.
 - [`runtime_application_protection`](./runtime_application_protection/) —
-  block command injection in IIS worker processes. The rule is ordered first
-  so a broader monitor rule cannot hide it.
+  monitor or block command injection in IIS worker processes. The selected
+  rule is ordered first so a broader rule cannot hide it.
 
 ## Recommended order
 

@@ -12,6 +12,7 @@ import json
 import shutil
 import subprocess
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -19,9 +20,7 @@ from typing import Any
 
 
 SCHEMA_ID = "builtin:appsec.attack-protection-advanced-config"
-RULE_NAME = "NemesIIS: block IIS command injection"
-EXTERNAL_ID = "nemesiis-block-iis-command-injection"
-DEFINITION = Path(__file__).with_name("nemesiis-block-iis-command-injection.json")
+DEFAULT_DEFINITION = Path(__file__).with_name("nemesiis-block-iis-command-injection.json")
 
 
 def run_dtctl(arguments: list[str], context: str | None) -> subprocess.CompletedProcess[str]:
@@ -37,7 +36,7 @@ def parse_result(output: str) -> Any:
     return payload.get("result", payload) if isinstance(payload, dict) else payload
 
 
-def load_context(context: str | None) -> tuple[str, str]:
+def load_context(context: str | None) -> tuple[str, str | None]:
     viewed = run_dtctl(["config", "view", "-o", "json", "--plain"], context)
     if viewed.returncode != 0:
         raise SystemExit(viewed.stderr or viewed.stdout)
@@ -53,9 +52,28 @@ def load_context(context: str | None) -> tuple[str, str]:
         (item.get("Token") for item in config.get("Tokens") or [] if item.get("Name") == token_name),
         None,
     )
-    if not environment or not token:
-        raise SystemExit("Error: the dtctl context has no environment URL or token.")
-    return environment, str(token)
+    if not environment:
+        raise SystemExit("Error: the dtctl context has no environment URL.")
+    return environment, str(token) if token else None
+
+
+def apply_with_dtctl(context: str | None, resource: dict[str, Any], dry_run: bool) -> None:
+    payload = dict(resource)
+    payload.pop("modificationInfo", None)
+    payload.pop("modificationinfo", None)
+    if "schemaId" in payload:
+        payload["schemaid"] = payload.pop("schemaId")
+    with tempfile.TemporaryDirectory(prefix="nemesiis-rap-") as directory:
+        path = Path(directory) / "rule.json"
+        path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        command = ["apply", "-f", str(path)]
+        if dry_run:
+            command.append("--dry-run")
+        command.extend(["--show-diff", "-o", "yaml", "--plain"])
+        applied = run_dtctl(command, context)
+        print(applied.stdout, end="")
+        if applied.returncode != 0:
+            raise SystemExit(applied.stderr or applied.stdout)
 
 
 def settings_request(
@@ -101,12 +119,15 @@ def list_rules(context: str | None) -> list[dict[str, Any]]:
     return [rule for rule in rules if isinstance(rule, dict)]
 
 
-def rule_value() -> dict[str, Any]:
-    document = json.loads(DEFINITION.read_text(encoding="utf-8"))
+def load_definition(path: Path) -> tuple[str, str, dict[str, Any], str]:
+    document = json.loads(path.read_text(encoding="utf-8"))
     value = document["value"]
-    if value.get("ruleName") != RULE_NAME:
-        raise SystemExit(f"Error: {DEFINITION.name} ruleName must be {RULE_NAME!r}.")
-    return value
+    rule_name = value.get("ruleName")
+    external_id = document.get("externalId")
+    schema_version = document.get("schemaVersion")
+    if not rule_name or not external_id:
+        raise SystemExit(f"Error: {path.name} must set value.ruleName and externalId.")
+    return str(rule_name), str(external_id), value, str(schema_version)
 
 
 def main() -> int:
@@ -114,6 +135,12 @@ def main() -> int:
         description="Block command injection in IIS worker processes. Dry-run is the default."
     )
     parser.add_argument("--context", help="dtctl context (defaults to the active context)")
+    parser.add_argument(
+        "--definition",
+        type=Path,
+        default=DEFAULT_DEFINITION,
+        help="Settings object JSON (defaults to the IIS command-injection block rule)",
+    )
     parser.add_argument("--apply", action="store_true", help="Apply after a successful validation")
     args = parser.parse_args()
 
@@ -121,20 +148,19 @@ def main() -> int:
         print("Error: dtctl is not installed or is not on PATH.", file=sys.stderr)
         return 2
 
-    value = rule_value()
+    rule_name, external_id, value, file_schema_version = load_definition(args.definition)
+    strategy = value["attackHandling"]["blockingStrategy"]
     rules = list_rules(args.context)
     existing = next(
-        (rule for rule in rules if rule.get("value", {}).get("ruleName") == RULE_NAME),
+        (rule for rule in rules if rule.get("value", {}).get("ruleName") == rule_name),
         None,
     )
     environment, token = load_context(args.context)
-    schema_version = (existing or {}).get("schemaVersion") or json.loads(
-        DEFINITION.read_text(encoding="utf-8")
-    )["schemaVersion"]
+    schema_version = (existing or {}).get("schemaVersion") or file_schema_version
 
-    print(f"Rule: {RULE_NAME}")
+    print(f"Rule: {rule_name}")
     print("Attack type: CMD_INJECTION")
-    print("Attack control: BLOCK")
+    print(f"Attack control: {strategy}")
     print("Scope: process.executable.name == w3wp.exe")
     print(f"Position: first of {len(rules)} monitoring rule(s)")
     print("Action:", "update" if existing else "create")
@@ -145,47 +171,60 @@ def main() -> int:
             "value": value,
             "insertAfter": "",
         }
-        settings_request(
-            environment,
-            token,
-            "PUT",
-            f"/{existing['objectId']}",
-            payload,
-            validate_only=True,
-        )
+        dtctl_resource = dict(existing)
+        dtctl_resource["value"] = value
+        dtctl_resource["insertAfter"] = ""
     else:
         payload = [
             {
                 "schemaId": SCHEMA_ID,
                 "schemaVersion": schema_version,
                 "scope": "environment",
-                "externalId": EXTERNAL_ID,
+                "externalId": external_id,
                 "insertAfter": "",
                 "value": value,
             }
         ]
-        settings_request(environment, token, "POST", "", payload, validate_only=True)
+        dtctl_resource = payload[0]
+
+    if token:
+        if existing:
+            settings_request(
+                environment,
+                token,
+                "PUT",
+                f"/{existing['objectId']}",
+                payload,
+                validate_only=True,
+            )
+        else:
+            settings_request(environment, token, "POST", "", payload, validate_only=True)
+    else:
+        apply_with_dtctl(args.context, dtctl_resource, dry_run=True)
 
     print("Validation succeeded.")
     if not args.apply:
         print("Dry-run only. Re-run with --apply to deploy.")
         return 0
 
-    if existing:
-        settings_request(
-            environment,
-            token,
-            "PUT",
-            f"/{existing['objectId']}",
-            payload,
-            validate_only=False,
-        )
+    if token:
+        if existing:
+            settings_request(
+                environment,
+                token,
+                "PUT",
+                f"/{existing['objectId']}",
+                payload,
+                validate_only=False,
+            )
+        else:
+            settings_request(environment, token, "POST", "", payload, validate_only=False)
     else:
-        settings_request(environment, token, "POST", "", payload, validate_only=False)
+        apply_with_dtctl(args.context, dtctl_resource, dry_run=False)
 
     applied = list_rules(args.context)
     match = next(
-        (rule for rule in applied if rule.get("value", {}).get("ruleName") == RULE_NAME),
+        (rule for rule in applied if rule.get("value", {}).get("ruleName") == rule_name),
         None,
     )
     if match is None:
@@ -193,12 +232,12 @@ def main() -> int:
     position = next(
         index
         for index, rule in enumerate(applied)
-        if rule.get("value", {}).get("ruleName") == RULE_NAME
+        if rule.get("value", {}).get("ruleName") == rule_name
     )
-    strategy = match["value"]["attackHandling"]["blockingStrategy"]
+    live_strategy = match["value"]["attackHandling"]["blockingStrategy"]
     print(f"Applied object {match['objectId']}")
-    print(f"Confirmed position {position + 1} of {len(applied)} with attack control {strategy}.")
-    print("Restart w3wp.exe before expecting new attacks to be blocked.")
+    print(f"Confirmed position {position + 1} of {len(applied)} with attack control {live_strategy}.")
+    print("Restart w3wp.exe before expecting the new attack control to take effect.")
     return 0
 
 

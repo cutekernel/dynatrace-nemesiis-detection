@@ -7,6 +7,31 @@ The kit combines OneAgent business-event capture, normalized request detection,
 Davis custom alerts, runtime exposure assessment, a response dashboard, and
 optional, yet recommended, OneAgent network-flow visibility.
 
+## Quick setup (recommended)
+
+The fastest way to apply the Dynatrace **detection settings** is the interactive
+script. You do not need to run the area-specific JSON or `dtctl` recipes by
+hand.
+
+1. Install `dtctl` and Python 3. OneAgent must be full-stack on the IIS hosts.
+2. From [`configurations`](./configurations/):
+
+   ```bash
+   ./configure-nemesiis-detection.py
+   ```
+
+3. Choose a `dtctl` context (or create one with OAuth or an API token).
+4. Use the menu in this order: **Network** → **Process** → **Runtime
+   application protection** → **Show current status**.
+5. Stop when status prints **COMPLETE**. Restart `w3wp.exe` after RAP changes.
+
+The script previews every change and asks before it writes. HTTP business-event
+capture is optional. Full walkthrough:
+[configurations/README.md](./configurations/README.md).
+
+Then import the dashboard and alerts (steps 2–3 below). The script does not
+install those.
+
 ## Dashboard demo
 
 ![NemesIIS dashboard demonstration](./dashboards/chrome_15giG9gYXq.gif)
@@ -41,14 +66,14 @@ The request logic handles:
 - the `aspnet_webadmin/default.aspx`, `aspnet_webadmin/default.asp`, and
 `ram-site-accountpage/Logon.aspx` path variants
 
-## Guided deployment
+## Full kit after the script
 
-Deploy the components in this order:
+After status is **COMPLETE**, finish the kit in this order:
 
-1. **Prepare IIS and capture evidence.** Follow
-
+1. **Detection settings** — already done if you used
+   [`configure-nemesiis-detection.py`](./configurations/configure-nemesiis-detection.py).
+   Manual alternative:
    [IIS deep monitoring and business-event capture](./configurations/process/dynatrace-iis-deep-monitoring.md).
-    Validate all settings before applying them.
 2. **Import the dashboard.** Follow the
 
    [dashboard guide](./dashboards/README.md), then import
@@ -57,10 +82,8 @@ Deploy the components in this order:
 
    [custom Davis alert guide](./custom_alerts/README.md). Replace the portable
     actor placeholder and validate each detector before enabling it.
-4. **Optionally enable network flows.** Follow the
-
-   [OneAgent network-flow guide](./configurations/network/README.md) to add
-    host/process-to-peer connection context.
+4. **Network flows** — already applied if you used the script. Manual
+   alternative: [OneAgent network-flow guide](./configurations/network/README.md).
 5. **Run an authorized validation request** and execute
 
    [`verify-nemesiis-capture.dql`](./configurations/process/verify-nemesiis-capture.dql)
@@ -70,9 +93,10 @@ Deploy the components in this order:
 
 - Dynatrace SaaS with Grail and Davis Anomaly Detection
 - OneAgent full-stack monitoring on the IIS hosts
-- Webserver Business Events and .NET Business Events enabled
 - permission to manage Settings 2.0, dashboards, and anomaly detectors
-- `dtctl` installed and authenticated for automated configuration
+- `dtctl` installed (the setup script can authenticate with OAuth or a token)
+- Webserver Business Events and .NET Business Events only if you enable
+  optional HTTP body capture
 
 .NET Business Events are required for response-body and response-header
 confirmation. IIS module events still contribute encoded request evidence but
@@ -100,8 +124,9 @@ privacy and change-management policies.
 
 ## Package structure
 
-- [`configurations`](./configurations/README.md) — deployment order and safety
-guidance for all Dynatrace and OneAgent settings
+- [`configurations`](./configurations/README.md) — **start here:**
+  [`configure-nemesiis-detection.py`](./configurations/configure-nemesiis-detection.py)
+  applies network, IIS process, and RAP settings from one menu
 - [`configurations/process`](./configurations/process/README.md) — IIS deep
 monitoring, business-event capture, and verification DQL
 - [`configurations/network`](./configurations/network/README.md) — OneAgent
